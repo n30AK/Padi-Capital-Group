@@ -38,7 +38,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: Install dependencies
@@ -51,7 +51,12 @@ jobs:
         run: npm run build:static
 
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Mengaktifkan Pages otomatis bila belum diaktifkan, menggunakan
+          # GITHUB_TOKEN dengan permission pages: write.
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
