@@ -67,6 +67,11 @@ jobs:
     name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest
+    # actions/deploy-pages mewajibkan environment bernama github-pages.
+    # Environment ini harus mengizinkan branch deployment (lihat README).
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
