@@ -1,0 +1,8 @@
+﻿Kode;Parameter;Satuan;Dasar;Tekanan;Status bukti;Catatan
+A01;Saldo awal;IDR;10000000000;10000000000;Belum diverifikasi;Contoh ilustratif
+A02;Komitmen modal 12 bulan;IDR;4000000000;4000000000;Belum diverifikasi;Contoh ilustratif
+A03;Biaya tetap per bulan;IDR/bulan;500000000;500000000;Belum diverifikasi;Contoh ilustratif
+A04;Inflow operasional per bulan;IDR/bulan;0;0;Belum diverifikasi;Jangan masukkan dividen belum pasti
+A05;Cadangan minimum;bulan;6;6;Belum diverifikasi;Contoh ilustratif
+A06;Faktor biaya;pengali;1,00;1,15;Belum diverifikasi;Contoh tekanan
+A07;Faktor inflow;pengali;1,00;0,80;Belum diverifikasi;Contoh tekanan

@@ -1,0 +1,2 @@
+# Opsional: hanya untuk membuat ulang buku kerja model keuangan.
+openpyxl==3.1.5

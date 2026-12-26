@@ -1,0 +1,56 @@
+export const implementationPhases = [
+  { id: "fase-1", number: "01", weeks: "Minggu 1–2", title: "Mobilisasi", outcome: "Piagam, keputusan, dan tanggung jawab awal jelas." },
+  { id: "fase-2", number: "02", weeks: "Minggu 3–4", title: "Rancang Fondasi", outcome: "Modal, tata kelola, dan risiko memiliki cetakan awal." },
+  { id: "fase-3", number: "03", weeks: "Minggu 5–8", title: "Bangun Kesiapan", outcome: "Pipeline, organisasi, sistem, dan kanal siap diuji." },
+  { id: "fase-4", number: "04", weeks: "Minggu 9–12", title: "Integrasikan & Putuskan", outcome: "Rencana 12 bulan dan keputusan lanjut/ubah/berhenti tersedia." },
+] as const;
+
+export type Workstream = "Korporasi" | "Modal" | "Risiko" | "Organisasi" | "Teknologi";
+
+export const implementationTasks = [
+  { id: "A01", phase: "fase-1", week: "1", workstream: "Korporasi", title: "Tetapkan piagam dan steering committee", owner: "Sponsor / CEO", acceptance: "Sponsor, sekretaris, jadwal, kewenangan, dan daftar keputusan disetujui.", document: "04-paket-aksi-90-hari.md" },
+  { id: "A02", phase: "fase-1", week: "1", workstream: "Korporasi", title: "Buat decision log dan asumsi awal", owner: "Sekretariat", acceptance: "Setiap keputusan memiliki status, pemilik, tanggal, risiko, dan dokumen pendukung.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "A03", phase: "fase-1", week: "2", workstream: "Korporasi", title: "Validasi opsi bentuk hukum dan struktur entitas", owner: "Legal / Notaris", acceptance: "Opsi struktur, yurisdiksi, kewajiban, biaya, dan risiko terdokumentasi; keputusan tidak dibuat hanya berdasarkan template.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "A04", phase: "fase-1", week: "2", workstream: "Risiko", title: "Susun prinsip tata kelola dan eskalasi", owner: "Corporate / Risk", acceptance: "Pemisahan peran, konflik kepentingan, jalur eskalasi, dan prinsip audit internal disepakati.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "B01", phase: "fase-2", week: "3", workstream: "Modal", title: "Bangun baseline sumber dan penggunaan dana", owner: "CFO", acceptance: "Modal awal, biaya tetap, komitmen, cadangan, dan skenario dasar/tekanan teridentifikasi.", document: "04-paket-aksi-90-hari.md" },
+  { id: "B02", phase: "fase-2", week: "3", workstream: "Modal", title: "Rancang kebijakan kas, bank, dan persetujuan", owner: "CFO / Treasury", acceptance: "Pembuatan dan persetujuan pembayaran terpisah; kuasa, verifikasi rekening, dan prosedur darurat ditetapkan.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "B03", phase: "fase-2", week: "4", workstream: "Risiko", title: "Tetapkan selera risiko awal", owner: "Risk / Steering", acceptance: "Risiko yang tidak dapat diterima, ambang eskalasi, pemilik, dan indikator dini dinyatakan.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "B04", phase: "fase-2", week: "4", workstream: "Modal", title: "Terapkan screening dan investment memo", owner: "CIO", acceptance: "Setiap peluang dinilai dengan mandat, tesis, kontra-tesis, risiko, alternatif modal, dan status keputusan.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "C01", phase: "fase-3", week: "5", workstream: "Modal", title: "Susun tesis tiga sektor prioritas", owner: "CIO / Sector Lead", acceptance: "Setiap tesis memuat fakta, pembalik keputusan, risiko, kebutuhan kapabilitas, dan sumber yang dapat diverifikasi.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "C02", phase: "fase-3", week: "5", workstream: "Organisasi", title: "Validasi organisasi dan kapasitas tim inti", owner: "CEO / People", acceptance: "Peran, beban kerja, kompetensi, rekrutmen, dan ketergantungan individu dipetakan.", document: "04-paket-aksi-90-hari.md" },
+  { id: "C03", phase: "fase-3", week: "6", workstream: "Teknologi", title: "Inventarisasi proses, aplikasi, dan data", owner: "Technology", acceptance: "Proses kritis, sumber data, pemilik, integrasi, risiko, dan biaya sistem tercatat.", document: "06-enterprise-implementation-backlog.md" },
+  { id: "C04", phase: "fase-3", week: "6", workstream: "Korporasi", title: "Amankan identitas, domain, dan kanal digital", owner: "Corporate Communications", acceptance: "Hak penggunaan nama, domain, pemilik akun, pemulihan, dan status kanal terdokumentasi.", document: "03-brand-dan-website.md" },
+  { id: "C05", phase: "fase-3", week: "7", workstream: "Modal", title: "Bangun pipeline berbasis sumber yang dapat ditelusuri", owner: "CIO", acceptance: "Setiap peluang memiliki sumber, kontak, status, alasan saring, pemilik tindak lanjut, dan penanda konflik.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "C06", phase: "fase-3", week: "7", workstream: "Teknologi", title: "Susun longlist dan kriteria vendor", owner: "Technology / Procurement", acceptance: "Kriteria mencakup proses, keamanan, integrasi, portabilitas, ketahanan, TCO, adopsi, dan keluar vendor.", document: "06-enterprise-implementation-backlog.md" },
+  { id: "C07", phase: "fase-3", week: "8", workstream: "Risiko", title: "Uji playbook risiko dan whistleblowing", owner: "Risk / Legal", acceptance: "Klasifikasi, eskalasi, kerahasiaan, anti pembalasan, investigasi, dan komunikasi diuji pada skenario.", document: "05-template-tata-kelola-dan-investasi.md" },
+  { id: "D01", phase: "fase-4", week: "9", workstream: "Teknologi", title: "Kunci target architecture dan fondasi minimum", owner: "Technology / Architecture Board", acceptance: "Lapisan, kontrol, integrasi, data, identitas, ketahanan, dan pengecualian disetujui.", document: "06-enterprise-implementation-backlog.md" },
+  { id: "D02", phase: "fase-4", week: "9", workstream: "Modal", title: "Bangun laporan keuangan dan kinerja awal", owner: "CFO / FP&A", acceptance: "Definisi, cakupan, sumber, kesegaran, dan jejak laporan utama tersedia; angka belum diverifikasi ditandai.", document: "06-enterprise-implementation-backlog.md" },
+  { id: "D03", phase: "fase-4", week: "10", workstream: "Teknologi", title: "Prioritaskan MVP dan kriteria uji", owner: "Product / Process Owners", acceptance: "Backlog memiliki nilai, ketergantungan, pemilik, acceptance criteria, dan rencana rollback.", document: "06-enterprise-implementation-backlog.md" },
+  { id: "D04", phase: "fase-4", week: "10", workstream: "Organisasi", title: "Susun rencana talenta dan suksesi kunci", owner: "People", acceptance: "Peran kritis, kandidat, pengembangan, delegasi, dan dokumentasi pengetahuan memiliki tindakan.", document: "04-paket-aksi-90-hari.md" },
+  { id: "D05", phase: "fase-4", week: "11", workstream: "Modal", title: "Integrasikan anggaran 12 bulan dan skenario", owner: "CFO / CEO", acceptance: "Sumber, penggunaan, kas, komitmen, risiko, dan keputusan pada skenario dasar/tekanan dapat ditelusuri.", document: "04-paket-aksi-90-hari.md" },
+  { id: "D06", phase: "fase-4", week: "12", workstream: "Korporasi", title: "Lakukan penilaian gerbang kesiapan", owner: "Steering Committee", acceptance: "Setiap gerbang dinilai siap/tidak siap dengan bukti, isu, pemilik, dan keputusan lanjut/ubah/berhenti.", document: "04-paket-aksi-90-hari.md" },
+] as const;
+
+export const readinessGates = [
+  { id: "legal", title: "Gerbang A · Legal & Tata Kelola", criteria: ["Bentuk hukum dan pemegang saham diputuskan", "Matriks persetujuan dan konflik kepentingan berlaku", "Audit, whistleblowing, dan sekretaris korporat memiliki mandat"] },
+  { id: "capital", title: "Gerbang B · Modal & Investasi", criteria: ["Sumber dana dan legalitasnya terverifikasi", "Kas, utang, jaminan, dan komitmen terlihat", "Setiap peluang melewati screening dan kontra-tesis"] },
+  { id: "organization", title: "Gerbang C · Organisasi & Pelaporan", criteria: ["Peran kunci dan suksesi tersedia", "Kalender penutupan dan metrik utama disepakati", "Rencana 12 bulan dan skenario disetujui"] },
+  { id: "technology", title: "Gerbang D · Teknologi & Keamanan", criteria: ["Target architecture dan MVP disetujui", "IAM, data, integrasi, dan backup minimum diuji", "Vendor dinilai termasuk TCO dan rencana keluar"] },
+] as const;
+
+export const implementationTemplates = [
+  { title: "Action plan 90 hari", description: "Lima workstream, 20 aktivitas, pemilik, jadwal, dan kriteria penerimaan.", file: "docs/04-paket-aksi-90-hari.md", code: "PMO-01" },
+  { title: "Paket tata kelola & investasi", description: "Matriks wewenang, investment memo, due diligence, konflik, dan rencana 100 hari.", file: "docs/05-template-tata-kelola-dan-investasi.md", code: "GOV-01" },
+  { title: "Enterprise MVP backlog", description: "Epic, user story, acceptance criteria, kontrol, dan urutan rilis.", file: "docs/06-enterprise-implementation-backlog.md", code: "EA-01" },
+] as const;
+
+export const enterpriseEpics = [
+  { id: "E-01", title: "Identitas & akses", priority: "MVP", stories: ["SSO dan MFA untuk pengguna internal", "Provisioning berbasis peran dan entitas", "Akses sementara berkedaluwarsa", "Recertification dan pencabutan akses"], acceptance: "Skenario masuk, pindah peran, dan keluar menghasilkan akses yang sesuai tanpa akun orphan." },
+  { id: "E-02", title: "Master data & metrik", priority: "MVP", stories: ["Entity, organisasi, COA, dan mata uang", "Kamus metrik dan kartu definisi", "Aturan kualitas dan alur isu", "Katalog sumber dan kesegaran data"], acceptance: "Metrik utama dapat ditelusuri ke definisi, pemilik, sumber, cakupan, dan waktu data." },
+  { id: "E-03", title: "Laporan & konsolidasi", priority: "MVP", stories: ["Kalender penutupan dan status tugas", "Input dan validasi entitas", "Konsolidasi, eliminasi, dan jejak", "Dasbor dengan batas cakupan"], acceptance: "Laporan uji konsisten dan setiap angka dapat ditelusuri sampai entitas serta penyesuaian." },
+  { id: "E-04", title: "Dokumen & persetujuan", priority: "MVP", stories: ["Klasifikasi dan versi dokumen", "Persetujuan berjenjang", "Kewajiban kontrak dan tenggat", "Retensi dan pencarian terkendali"], acceptance: "Dokumen kritis memiliki versi, pemilik, otorisasi, riwayat, dan bukti persetujuan." },
+  { id: "E-05", title: "GRC & tindakan", priority: "MVP", stories: ["Register risiko dan kontrol", "Insiden dan eskalasi", "Temuan serta tindakan korektif", "Pelaporan risiko residual"], acceptance: "Setiap risiko material memiliki pemilik, kontrol, indikator, dan tindakan yang dapat diverifikasi." },
+  { id: "E-06", title: "Treasury & kas", priority: "Fase 2", stories: ["Posisi dan rekonsiliasi bank", "Ramalan kas langsung", "Kewajiban dan komitmen", "Peringatan deviasi"], acceptance: "Posisi dan ramalan dapat dibedakan, direkonsiliasi, serta ditelusuri ke sumber." },
+  { id: "E-07", title: "EPM & portofolio", priority: "Fase 2", stories: ["Anggaran dan ramalan", "Model skenario", "Investment memo dan gerbang", "Rencana 100 hari dan manfaat"], acceptance: "Perubahan asumsi menghasilkan skenario yang dapat dibandingkan dengan jejak keputusan." },
+  { id: "E-08", title: "Integrasi & operasi", priority: "Lintas fase", stories: ["Kontrak API dan skema event", "Monitoring, retry, dan rekonsiliasi", "Service catalog dan tiket", "Uji backup dan pemulihan"], acceptance: "Kegagalan integrasi kritis menghasilkan alert, pemilik, status, dan jalur pemulihan." },
+] as const;

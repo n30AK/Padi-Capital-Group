@@ -1,0 +1,118 @@
+# Analisis UI/UX Temper Group
+## Adaptasi untuk Padi Capital Group
+
+**Tanggal analisis:** 26 Desember 2026  
+**Sumber publik:** https://www.tempergroup.com.au/  
+**Status:** catatan desain internal  
+**Prinsip:** mengadaptasi pola interaksi umum, bukan menyalin kode, logo, teks, foto, atau identitas visual Temper Group
+
+---
+
+## 1. Ringkasan
+
+Temper Group menggunakan pendekatan website grup usaha yang kuat secara editorial: halaman bergulir panjang, perkenalan merek yang langsung, kategori usaha yang dipisahkan secara jelas, montase foto, angka besar, dan akses cepat ke berita serta kontak.
+
+Pola tersebut relevan untuk Padi Capital Group karena menyampaikan tiga hal dengan cepat:
+
+1. Grup adalah payung bagi beberapa kekuatan usaha.
+2. Setiap kategori memiliki karakter dan cerita sendiri.
+3. Pengguna dapat berpindah dari pemahaman umum ke merek, berita, atau kontak tanpa hambatan.
+
+Padi Capital Group tetap mempertahankan identitas hijau hutan, emas, tipografi, logo, dan bahasa Indonesia. Struktur multi-halaman dipertahankan karena kebutuhan tata kelola, enterprise system, dokumen, dan perencanaan modal lebih kompleks daripada situs grup usaha yang hanya menampilkan merek.
+
+---
+
+## 2. Observasi yang Diadaptasi
+
+| Pola Temper Group | Manfaat UX | Implementasi Padi Capital Group |
+|---|---|---|
+| Hero dengan pernyataan besar | Positioning langsung terbaca | Hero “Membina perusahaan. Memajukan Indonesia.” |
+| Alur Home–Brands–Contact | Navigasi sederhana | Navigasi berdasarkan maksud: profil, portofolio, modal, enterprise, implementasi |
+| Kategori usaha visual | Membantu membedakan unit usaha | Showcase tiga hipotesis sektor dengan gambar dan selector |
+| Montase editorial | Membangun suasana dan kredibilitas visual | Gambar pangan, infrastruktur, digital, tata kelola, dan keberlanjutan |
+| Angka besar | Merangkum skala dan kemampuan | Metrik isi blueprint: 3 pilar, 8 modul, 4 gerbang, 90 hari |
+| Bagian berita terbaru | Menunjukkan aktivitas terkini | Wawasan dan dokumen, tanpa mengarang berita perusahaan |
+| Kontak dan karier dekat dengan alasan menghubungi | Mengurangi friksi | Formulir berdasarkan topik serta kanal yang direncanakan |
+| Footer informatif | Akses berulang ke bagian utama | Footer Strategi, Perusahaan, dokumen, etika, dan kontak |
+
+---
+
+## 3. Keputusan Visual
+
+### Dipertahankan dari desain Padi Capital Group
+
+- Palet Forest, Forest Deep, Gold, Rice, dan Cream.
+- Tipografi Manrope dan Inter.
+- Logo padi dan bahasa visual organik.
+- Bahasa Indonesia dengan istilah teknis Inggris bila perlu.
+- Diagram enterprise dan komponen perencanaan yang tidak tersedia pada situs referensi.
+
+### Ditambahkan
+
+- Showcase sektor dengan gambar besar dan tombol kategori.
+- Grid editorial dan angka besar berdasarkan jumlah isi dokumen.
+- Tautan “Baca” dan “Unduh” yang jelas pada setiap dokumen.
+- Navigasi berbasis tujuan, bukan sekadar hirarki organisasi.
+- Daftar isi dan unduhan untuk dokumen panjang.
+
+### Tidak diadopsi
+
+- Warna, logo, tipografi, foto, atau teks Temper Group.
+- Klaim jumlah merek, negara, pengikut, produk, atau tim.
+- Angka operasional yang belum dimiliki Padi Capital Group.
+- Layout yang hanya berfungsi pada satu ukuran layar.
+- Animasi yang menghilangkan konten ketika JavaScript atau gerak berkurang.
+
+---
+
+## 4. UX dan Aksesibilitas
+
+- Selector sektor menggunakan tombol dengan `aria-pressed`.
+- Gambar memiliki teks alternatif deskriptif.
+- Informasi sektor tidak hanya disampaikan melalui warna.
+- Tautan dokumen mempunyai tujuan deskriptif, bukan “klik di sini”.
+- Tombol unduhan mempunyai label yang dapat dibaca pembaca layar.
+- Tabel proyeksi dan dokumen dapat digulir horizontal pada layar kecil.
+- Header dan menu tetap dapat digunakan melalui papan ketik.
+- Animasi transisi menghormati `prefers-reduced-motion`.
+- Status konsep tetap terlihat agar showcase sektor tidak dibaca sebagai portofolio aktual.
+
+---
+
+## 5. Perbaikan Tautan
+
+Sebelum perbaikan, sebagian dokumen hanya menampilkan path seperti `docs/01-blueprint-induk.md`. Path tersebut bukan rute web dan tidak dapat diklik pengguna.
+
+Sekarang tersedia:
+
+- `/dokumen` untuk indeks pustaka.
+- `/dokumen/[slug]` untuk membaca dokumen di website.
+- `/dokumen/[slug]/unduh` untuk mengunduh Markdown.
+- `/templates/padi-capital-group-model-keuangan.xlsx` untuk Excel.
+- `/templates/padi-capital-group-asumsi.csv` untuk CSV.
+- `/padi-capital-group-blueprint.zip` untuk paket lengkap berisi README, seluruh dokumen, Excel, dan CSV.
+
+Tautan internal Markdown diubah secara aman:
+
+- `../public/templates/...` menjadi `/templates/...`.
+- `01-blueprint-induk.md` menjadi `/dokumen/01-blueprint-induk`.
+- Slug dokumen menggunakan daftar izin untuk mencegah path traversal.
+
+---
+
+## 6. Pemeriksaan yang Dilakukan
+
+1. Setiap rute utama diminta melalui server pengembangan.
+2. Setiap tautan internal pada halaman diuji berdasarkan path tujuan.
+3. Setiap dokumen pada daftar izin dibuka dan diunduh.
+4. File Excel diperiksa sebagai arsip ZIP dan dibaca kembali oleh openpyxl.
+5. Linter dan production build dijalankan.
+6. Halaman tidak ditemukan tetap menampilkan navigasi kembali.
+
+Kriteria rilis tautan: tidak ada tautan internal yang menghasilkan 404, dokumen tidak diizinkan menghasilkan 404, dan unduhan menghasilkan tipe serta isi yang benar.
+
+---
+
+## 7. Batas Analisis
+
+Analisis dilakukan terhadap konten dan struktur halaman publik yang tersedia pada tanggal pemeriksaan. Visual dapat berubah setelah analisis. Tidak dilakukan penyalinan kode sumber, aset, atau ekspresi milik pihak ketiga. Sebelum publikasi komersial, pemeriksaan hak atas nama, logo, domain, foto, dan tipografi Padi Capital Group tetap diperlukan.
