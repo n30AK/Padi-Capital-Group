@@ -128,3 +128,36 @@ Kriteria rilis tautan: tidak ada tautan internal yang menghasilkan 404, dokumen 
 ## 7. Batas Analisis
 
 Analisis dilakukan terhadap konten dan struktur halaman publik yang tersedia pada tanggal pemeriksaan. Visual dapat berubah setelah analisis. Tidak dilakukan penyalinan kode sumber, aset, atau ekspresi milik pihak ketiga. Sebelum publikasi komersial, pemeriksaan hak atas nama, logo, domain, foto, dan tipografi Padi Capital Group tetap diperlukan.
+
+---
+
+## 7. Adaptasi TemplateMonster #55108
+
+### 7.1 Identitas dan lisensi
+
+| Aspek | Temuan |
+|---|---|
+| Item | Free Business Responsive Website Template, ID 55108, oleh RockThemes |
+| Harga | $0 (gratis) |
+| Teknologi | HTML5, CSS3, Bootstrap 4, jQuery, form kontak PHP |
+| Catatan lisensi | Halaman produk menyatakan produk gratis disediakan **hanya untuk tujuan edukasi** dan tanpa dukungan teknis vendor |
+
+Karena catatan tersebut, berkas template **tidak disalin** ke project ini. Yang diadaptasi adalah pola tata letak dan hierarki visual, bukan kode, foto, atau aset. Pendekatan ini tidak memerlukan lisensi template dan menghindari aset pihak ketiga.
+
+### 7.2 Pola yang diadaptasi
+
+1. **Strip empat prinsip berikon** — menggantikan kebutuhan akan deretan fitur bernomor; diterapkan di beranda setelah tiga pilar, dengan ikon, nomor, judul, dan satu kalimat penjelas.
+2. **Kartu kapabilitas berikon** — diterapkan di halaman Enterprise sebagai "Group Capabilities", berisi enam layanan bersama dengan ikon, judul, dan deskripsi.
+3. **Kartu dengan angka dan hover** — mempertahankan pola kartu bernomor yang sudah ada, dengan penekanan halus pada hover.
+
+### 7.3 Pola yang ditolak
+
+- Testimoni dengan nama orang (Richard Curtis, Anna Ramirez, Eva Adams, Walter Evans) — mengarang orang dan klaim.
+- Statistik "99% Satisfied Customers" — angka karangan.
+- Alamat Glasgow, telepon 800-2345-6789, dan email `info@demolink.org` — data palsu.
+- Logo, banner promosi, dan atribusi TemplateMonster — bukan bagian dari identitas Padi Capital Group.
+- Slider headline — ditolak karena melemahkan hierarki editorial hero yang sudah kuat.
+
+### 7.4 Hasil
+
+Dua seksi baru dibangun ulang dengan design system project (palet forest/gold/cream/rice, tipografi Manrope/Inter, komponen Tailwind). Tidak ada berkas, foto, atau CSS dari template yang masuk ke repositori.

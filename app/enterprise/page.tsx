@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, BadgeCheck, CloudCog, Database, Fingerprint, GitBranch, KeyRound, Layers3, LockKeyhole, Network, RefreshCcw, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, CloudCog, Cpu, Database, Fingerprint, GitBranch, Handshake, KeyRound, Layers3, LockKeyhole, Network, RefreshCcw, ShieldCheck, Users, WalletCards } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
@@ -64,6 +64,31 @@ export default function EnterprisePage() {
         <div className="container-wide">
           <SectionHeading eyebrow="Interactive Architecture" title="Jelajahi sistem dari keputusan hingga fondasi." description="Gunakan peta di bawah ini untuk memahami fungsi tiap lapisan dan kemampuan aplikasi yang perlu disiapkan." />
           <div className="mt-14"><EnterpriseExplorer /></div>
+        </div>
+      </section>
+
+      <section className="bg-cream py-24 md:py-32">
+        <div className="container-wide">
+          <SectionHeading eyebrow="Group Capabilities" title="Layanan bersama yang dibeli, bukan direplikasi." description="Induk menyediakan kapabilitas yang lebih efisien bila dikelola terpusat. Unit usaha tetap memiliki otonomi atas keputusan operasionalnya." />
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              { icon: WalletCards, title: "Kas & likuiditas", text: "Visibilitas kas harian, prediksi, dan kontrol komitmen lintas entitas." },
+              { icon: Database, title: "Data & pelaporan", text: "Definisi metrik, master data, dan laporan yang konsisten antarunit." },
+              { icon: ShieldCheck, title: "Risiko & kepatuhan", text: "Register risiko, kontrol, dan eskalasi yang dapat diaudit." },
+              { icon: Users, title: "Talenta & kepemimpinan", text: "Blueprint peran, suksesi, dan pengembangan kapabilitas kunci." },
+              { icon: Cpu, title: "Teknologi & keamanan", text: "Standar arsitektur, identitas, dan ketahanan yang seragam." },
+              { icon: Handshake, title: "Kemitraan & pengadaan", text: "Seleksi vendor, kontrak, dan ketergantungan yang terkendali." },
+            ].map((item) => (
+              <article key={item.title} className="group rounded-2xl border border-ink/10 bg-rice p-7 transition-all duration-300 hover:-translate-y-1 hover:border-moss/40 hover:shadow-card">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-forest text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-forest">
+                  <item.icon className="h-5 w-5" strokeWidth={1.5} />
+                </span>
+                <h3 className="mt-8 text-lg font-semibold text-forest">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-ink/65">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-[0.68rem] leading-5 text-ink/65">* Daftar ini adalah cakupan konseptual layanan bersama. Unit layanan, biaya, dan model pembiayaan ditetapkan setelah asesmen kebutuhan.</p>
         </div>
       </section>
 

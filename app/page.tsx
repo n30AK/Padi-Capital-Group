@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CircleDot, Layers3, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleDot, Gauge, Layers3, Scale, ShieldCheck, Sprout, Users, WalletCards } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
 import { insights, strategicPillars, values } from "@/data/site";
@@ -128,6 +128,36 @@ export default function HomePage() {
                 </ul>
               </article>
             ))}
+          </div>
+
+          <div className="mt-20 border-t border-ink/10 pt-12">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <h3 className="max-w-xl text-2xl font-medium tracking-[-0.03em] text-forest md:text-3xl">
+                Empat prinsip yang menahan kompleksitas.
+              </h3>
+              <p className="max-w-sm text-xs leading-6 text-ink/65">
+                Berlaku untuk setiap keputusan induk dan unit usaha—bukan slogan, tetapi kriteria penilaian.
+              </p>
+            </div>
+            <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { icon: Scale, title: "Tata kelola lebih dulu", text: "Setiap keputusan besar punya pemilik, dasar pertimbangan, dan jejak yang dapat diperiksa." },
+                { icon: WalletCards, title: "Modal dengan disiplin", text: "Alokasi mengikuti tesis dan kemampuan menahan risiko, bukan momentum pasar." },
+                { icon: Gauge, title: "Operasi yang terukur", text: "Kinerja dinilai dari arus kas, kualitas eksekusi, dan risiko—bukan hanya pertumbuhan." },
+                { icon: Users, title: "Manusia sebagai penggerak", text: "Kepemimpinan, budaya, dan kapabilitas menentukan daya tahan Grup dalam jangka panjang." },
+              ].map((item, index) => (
+                <div key={item.title} className="group">
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-11 w-11 place-items-center rounded-full border border-forest/15 bg-cream text-forest transition-colors duration-300 group-hover:border-gold group-hover:bg-gold/15">
+                      <item.icon className="h-5 w-5" strokeWidth={1.5} />
+                    </span>
+                    <span className="font-display text-xs font-semibold text-gold-deep">0{index + 1}</span>
+                  </div>
+                  <h4 className="mt-6 text-base font-semibold text-forest">{item.title}</h4>
+                  <p className="mt-3 text-sm leading-6 text-ink/65">{item.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
