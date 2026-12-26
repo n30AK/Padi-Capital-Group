@@ -1,0 +1,71 @@
+name: Deploy website to GitHub Pages
+
+# Membangun static export (folder out/) dan menerbitkannya ke GitHub Pages.
+# Situs proyek disajikan di bawah /Padi-Capital-Group/, sehingga seluruh tautan
+# internal memakai basePath tersebut (lihat next.config.mjs dan lib/paths.ts).
+#
+# Prasyarat satu kali di pengaturan repository:
+#   Settings → Pages → Build and deployment → Source: GitHub Actions
+# Setelah itu, setiap push ke branch ini akan men deploy ulang situs.
+
+on:
+  push:
+    branches:
+      - "arena/b838f5d8-padi-capital-group"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static export
+    runs-on: ubuntu-latest
+    env:
+      STATIC_EXPORT: "1"
+      NEXT_PUBLIC_BASE_PATH: /Padi-Capital-Group
+      NEXT_PUBLIC_SITE_URL: https://n30ak.github.io/Padi-Capital-Group
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build static export
+        run: npm run build:static
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

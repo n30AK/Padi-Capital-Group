@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import { Clock3, MapPin, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-import { ContactForm } from "@/components/contact-form";
+import { ContactTopicForm } from "@/components/contact-form-wrapper";
 import { contactChannels } from "@/data/site";
 
 export const metadata: Metadata = { title: "Kontak", description: "Kanal komunikasi dan formulir awal Padi Capital Group." };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topik?: string | string[] }> }) {
-  const params = await searchParams;
-  const requestedTopic = Array.isArray(params.topik) ? params.topik[0] : params.topik;
-
+export default function ContactPage() {
   return (
     <>
       <PageHero eyebrow="Kontak" title="Setiap percakapan dimulai dengan konteks yang jelas." description="Sampaikan maksud komunikasi Anda melalui kanal yang sesuai. Detail alamat, email, dan nomor telepon resmi akan diumumkan setelah penetapan perusahaan." breadcrumb="Kontak" />
@@ -24,7 +21,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <div className="flex gap-4"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-moss" /><div><h3 className="text-sm font-semibold text-forest">Keamanan informasi</h3><p className="mt-1 text-xs leading-6 text-ink/65">Jangan mengirimkan informasi rahasia, data keuangan pribadi, atau dokumen sensitif melalui formulir pratinjau.</p></div></div>
             </div>
           </aside>
-          <ContactForm defaultTopic={requestedTopic} />
+          <ContactTopicForm />
         </div>
       </section>
       <section id="kebijakan" className="scroll-mt-28 border-t border-ink/10 bg-rice py-16">

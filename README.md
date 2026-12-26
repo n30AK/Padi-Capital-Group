@@ -69,6 +69,27 @@ python scripts/generate_financial_workbook.py
 
 Sebelum deployment publik, salin `.env.example` menjadi `.env.local` dan tetapkan `NEXT_PUBLIC_SITE_URL` ke domain produksi resmi.
 
+### Publikasi statis (GitHub Pages)
+
+Website mendukung dua profil build:
+
+| Profil | Perintah | Kegunaan |
+|---|---|---|
+| Server / preview | `npm run build` lalu `npm run start` | Development dan preview lokal |
+| Static export | `npm run build:static` | Hosting statis seperti GitHub Pages |
+
+`npm run build:static` menghasilkan folder `out/` dengan `basePath` `/Padi-Capital-Group`, sesuai alamat situs proyek GitHub Pages. Berkas unduhan Markdown disiapkan otomatis oleh `scripts/sync_public_downloads.py` (dijalankan pada `prebuild`) ke `public/downloads/`, sehingga unduhan tetap berfungsi tanpa route handler dinamis.
+
+Untuk memeriksa hasil build statis sebelum publikasi:
+
+```bash
+npm run build:static
+python3 scripts/serve_static.py                                   # menyajikan out/ di bawah /Padi-Capital-Group/
+python3 scripts/check_site_links.py http://127.0.0.1:4321/Padi-Capital-Group
+```
+
+Workflow `.github/workflows/deploy-pages.yml` menjalankan lint, build statis, dan deployment. Aktifkan sekali melalui **Settings → Pages → Build and deployment → Source: GitHub Actions**. Setelah itu setiap push ke branch `arena/b838f5d8-padi-capital-group` mendeploy ulang situs di `https://n30ak.github.io/Padi-Capital-Group/`.
+
 ## Teknologi
 
 - Next.js 15 dengan App Router dan React 19.

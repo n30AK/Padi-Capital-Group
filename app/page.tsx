@@ -5,13 +5,14 @@ import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
 import { insights, strategicPillars, values } from "@/data/site";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
+import { imageSrc } from "@/lib/paths";
 
 export default function HomePage() {
   return (
     <>
       <section className="grain relative flex min-h-[760px] items-end overflow-hidden bg-forest-deep text-rice lg:h-[96svh] lg:min-h-[820px]">
         <Image
-          src="/images/hero-terraces.jpg"
+          src={imageSrc("/images/hero-terraces.jpg")}
           alt="Teras sawah Indonesia saat matahari terbit"
           fill
           priority
@@ -151,9 +152,9 @@ export default function HomePage() {
       <section className="bg-rice py-24 md:py-32">
         <div className="container-wide grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-20">
           <div className="grid grid-cols-2 gap-3">
-            <div className="relative row-span-2 aspect-[4/5] overflow-hidden rounded-2xl"><Image src="/images/sector-food.jpg" alt="Ilustrasi fasilitas pangan modern" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-forest-deep/70 px-3 py-1.5 text-[0.58rem] font-semibold text-rice backdrop-blur-sm">Pangan</span></div>
-            <div className="relative aspect-square overflow-hidden rounded-2xl"><Image src="/images/sustainability.jpg" alt="Tanaman padi keemasan saat fajar" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-forest-deep/70 px-3 py-1.5 text-[0.58rem] font-semibold text-rice backdrop-blur-sm">Keberlanjutan</span></div>
-            <div className="relative aspect-square overflow-hidden rounded-2xl"><Image src="/images/sector-digital.jpg" alt="Ilustrasi jejaring digital di atas kota" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-forest-deep/70 px-3 py-1.5 text-[0.58rem] font-semibold text-rice backdrop-blur-sm">Digital</span></div>
+            <div className="relative row-span-2 aspect-[4/5] overflow-hidden rounded-2xl"><Image src={imageSrc("/images/sector-food.jpg")} alt="Ilustrasi fasilitas pangan modern" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-forest-deep/70 px-3 py-1.5 text-[0.58rem] font-semibold text-rice backdrop-blur-sm">Pangan</span></div>
+            <div className="relative aspect-square overflow-hidden rounded-2xl"><Image src={imageSrc("/images/sustainability.jpg")} alt="Tanaman padi keemasan saat fajar" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-forest-deep/70 px-3 py-1.5 text-[0.58rem] font-semibold text-rice backdrop-blur-sm">Keberlanjutan</span></div>
+            <div className="relative aspect-square overflow-hidden rounded-2xl"><Image src={imageSrc("/images/sector-digital.jpg")} alt="Ilustrasi jejaring digital di atas kota" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-forest-deep/70 px-3 py-1.5 text-[0.58rem] font-semibold text-rice backdrop-blur-sm">Digital</span></div>
           </div>
           <div>
             <p className="eyebrow text-moss">Editorial Blueprint</p>
@@ -225,7 +226,7 @@ export default function HomePage() {
         <div className="container-wide grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-20">
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-              <Image src="/images/leadership.jpg" alt="Ruang rapat korporat modern bernuansa hijau" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={imageSrc("/images/leadership.jpg")} alt="Ruang rapat korporat modern bernuansa hijau" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-8 -right-3 max-w-[260px] rounded-2xl bg-gold p-6 text-forest shadow-float md:-right-8 md:max-w-xs md:p-8">
               <ShieldCheck className="h-7 w-7" strokeWidth={1.5} />

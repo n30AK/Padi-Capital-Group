@@ -87,7 +87,7 @@ Sekarang tersedia:
 
 - `/dokumen` untuk indeks pustaka.
 - `/dokumen/[slug]` untuk membaca dokumen di website.
-- `/dokumen/[slug]/unduh` untuk mengunduh Markdown.
+- `/downloads/[slug].md` untuk mengunduh Markdown sebagai berkas statis.
 - `/templates/padi-capital-group-model-keuangan.xlsx` untuk Excel.
 - `/templates/padi-capital-group-asumsi.csv` untuk CSV.
 - `/padi-capital-group-blueprint.zip` untuk paket lengkap berisi README, seluruh dokumen, Excel, dan CSV.
@@ -108,6 +108,18 @@ Tautan internal Markdown diubah secara aman:
 4. File Excel diperiksa sebagai arsip ZIP dan dibaca kembali oleh openpyxl.
 5. Linter dan production build dijalankan.
 6. Halaman tidak ditemukan tetap menampilkan navigasi kembali.
+
+### 6.1 Publikasi statis dan basePath
+
+Situs proyek GitHub Pages disajikan di bawah `/Padi-Capital-Group/`, sehingga seluruh tautan absolut harus memakai prefix tersebut. Keputusan yang diambil:
+
+- `next.config.mjs` mendukung dua profil: server (`npm run build`) dan static export (`npm run build:static`) dengan `basePath` serta `images.unoptimized`.
+- `lib/paths.ts` menyediakan `withBasePath` dan `imageSrc` untuk `<a>`, atribut `download`, favicon, dan `next/image` yang tidak menambahkan `basePath` saat `unoptimized` aktif.
+- Unduhan Markdown dipindahkan dari route handler dinamis ke berkas statis `public/downloads/`, disiapkan oleh `scripts/sync_public_downloads.py` pada `prebuild`.
+- Halaman kontak tidak lagi membaca `searchParams` di server; parameter `?topik=` dibaca di klien melalui `useSearchParams` dalam batas `Suspense`, sehingga halaman tetap dapat di-prerender.
+- `scripts/serve_static.py` menyajikan `out/` di bawah prefix proyek dan meniru resolusi `.html` GitHub Pages untuk audit tautan.
+
+Hasil audit terakhir pada build statis: 36 destinasi internal, seluruhnya HTTP 200, termasuk delapan unduhan Markdown, ZIP, Excel, dan CSV.
 
 Kriteria rilis tautan: tidak ada tautan internal yang menghasilkan 404, dokumen tidak diizinkan menghasilkan 404, dan unduhan menghasilkan tipe serta isi yang benar.
 

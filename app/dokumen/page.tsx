@@ -4,6 +4,7 @@ import { ArrowUpRight, Download, FileText } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { DocumentLibrary } from "@/components/document-library";
 import { CtaSection } from "@/components/cta-section";
+import { withBasePath } from "@/lib/paths";
 
 export const metadata: Metadata = { title: "Pustaka Dokumen", description: "Seluruh dokumen blueprint, implementasi, tata kelola, enterprise system, keuangan, dan desain Padi Capital Group." };
 
@@ -12,7 +13,7 @@ export default function DocumentsPage() {
     <>
       <PageHero eyebrow="Document Library" title="Satu pustaka. Semua keputusan dapat ditelusuri." description="Baca dokumen langsung di website atau unduh versi Markdown. Setiap dokumen memiliki pemilik konsep, versi, status, dan rujukan yang jelas." breadcrumb="Dokumen">
         <div className="flex flex-wrap gap-3">
-          <a href="/padi-capital-group-blueprint.zip" download className="btn btn-primary"><Download className="h-4 w-4" /> Unduh Paket Lengkap</a>
+          <a href={withBasePath("/padi-capital-group-blueprint.zip")} download className="btn btn-primary"><Download className="h-4 w-4" /> Unduh Paket Lengkap</a>
           <Link href="/wawasan" className="btn border border-forest/20 text-forest">Lihat Wawasan Editorial <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
       </PageHero>

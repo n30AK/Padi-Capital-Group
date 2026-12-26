@@ -28,3 +28,6 @@ yarn-error.log*
 .arena/
 .cache/
 .playwright-cli/
+
+# generated static downloads (see scripts/sync_public_downloads.py)
+public/downloads/

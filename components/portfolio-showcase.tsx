@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { portfolioSectors } from "@/data/site";
+import { imageSrc } from "@/lib/paths";
 
 export function PortfolioShowcase({ showLink = false }: { showLink?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -36,7 +37,7 @@ export function PortfolioShowcase({ showLink = false }: { showLink?: boolean }) 
 
       <div className="overflow-hidden rounded-[1.5rem] bg-forest-deep text-rice" aria-live="polite">
         <div className="relative aspect-[4/3] md:aspect-[16/10]">
-          <Image src={sector.image} alt={sector.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+          <Image src={imageSrc(sector.image)} alt={sector.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/20 to-transparent" />
           <div className="absolute left-6 top-6 rounded-full border border-rice/25 bg-forest-deep/45 px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.15em] text-rice/85 backdrop-blur-sm">Hipotesis sektor · 0{activeIndex + 1}/03</div>
           <div className="absolute inset-x-6 bottom-6 md:inset-x-8 md:bottom-8">

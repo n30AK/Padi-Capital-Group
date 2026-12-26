@@ -4,8 +4,14 @@
   "private": true,
   "description": "Company blueprint and corporate website for Padi Capital Group",
   "scripts": {
+    "sync:downloads": "python3 scripts/sync_public_downloads.py",
+    "predev": "npm run sync:downloads",
     "dev": "next dev -H 0.0.0.0",
+    "prebuild": "npm run sync:downloads",
     "build": "next build",
+    "build:static": "STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/Padi-Capital-Group next build",
+    "preview:static": "python3 scripts/serve_static.py",
+    "check:links": "python3 scripts/check_site_links.py",
     "start": "next start -H 0.0.0.0",
     "lint": "eslint ."
   },

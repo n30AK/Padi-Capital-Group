@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { withBasePath } from "@/lib/paths";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://padicapital.example";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "Blueprint perusahaan induk Padi Capital Group: strategi portofolio, tata kelola, keberlanjutan, dan enterprise system untuk langkah nasional menuju skala internasional.",
   keywords: ["Padi Capital Group", "holding company", "investment", "tata kelola", "enterprise system", "Indonesia"],
-  icons: { icon: "/icon.svg" },
+  icons: { icon: withBasePath("/icon.svg") },
   openGraph: {
     title: "Padi Capital Group",
     description: "Membangun nilai yang tumbuh bersama Indonesia dan berdaya di panggung dunia.",

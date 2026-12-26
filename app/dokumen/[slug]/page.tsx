@@ -6,7 +6,8 @@ import path from "node:path";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowDownToLine, FileText } from "lucide-react";
-import { documentLibrary, getDocument } from "@/lib/documents";
+import { documentDownloadHref, documentLibrary, getDocument } from "@/lib/documents";
+import { withBasePath } from "@/lib/paths";
 import { PageHero } from "@/components/page-hero";
 
 export function generateStaticParams() {
@@ -21,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function resolveHref(href: string | undefined) {
   if (!href) return "#";
-  if (href.startsWith("../public/")) return href.replace("../public/", "/");
-  if (href.startsWith("public/")) return `/${href}`;
+  if (href.startsWith("../public/")) return withBasePath(href.replace("../public/", "/"));
+  if (href.startsWith("public/")) return withBasePath(`/${href}`);
   if (!/^(https?:|mailto:|tel:|#)/.test(href) && href.endsWith(".md")) {
-    return `/dokumen/${href.replace(/^\.\//, "").replace(/\.md$/, "")}`;
+    return withBasePath(`/dokumen/${href.replace(/^\.\//, "").replace(/\.md$/, "")}`);
   }
   return href;
 }
@@ -48,7 +49,7 @@ export default async function DocumentPage({ params }: { params: Promise<{ slug:
     <>
       <PageHero eyebrow={`Dokumen ${document.category}`} title={document.title} description={document.description} breadcrumb="Dokumen">
         <div className="flex flex-wrap gap-3">
-          <a href={`/dokumen/${document.slug}/unduh`} download className="btn btn-primary"><ArrowDownToLine className="h-4 w-4" /> Unduh Markdown</a>
+          <a href={documentDownloadHref(document.slug)} download className="btn btn-primary"><ArrowDownToLine className="h-4 w-4" /> Unduh Markdown</a>
           <Link href="/dokumen" className="btn border border-forest/20 text-forest">Semua Dokumen</Link>
         </div>
       </PageHero>

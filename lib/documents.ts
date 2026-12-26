@@ -24,3 +24,13 @@ export function getDocument(slug: string) {
 export function documentSlugFromPath(path: string) {
   return path.replace(/^docs\//, "").replace(/\.md$/, "");
 }
+
+/**
+ * URL berkas unduhan statis. Berkas disiapkan oleh
+ * scripts/sync_public_downloads.py (dijalankan pada prebuild/predev) sehingga
+ * unduhan tetap berfungsi pada static export / GitHub Pages tanpa route handler.
+ */
+export function documentDownloadHref(slug: string) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  return `${basePath}/downloads/${slug}.md`;
+}
