@@ -6,8 +6,13 @@ import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
 import { portfolioSectors } from "@/data/site";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Portofolio & Investasi", description: "Pendekatan modal, arah sektor, dan prinsip pengelolaan risiko Padi Capital Group." };
+export const metadata: Metadata = pageMetadata({
+  path: "/portofolio",
+  title: "Portofolio & Investasi",
+  description: "Pendekatan modal, arah sektor, dan prinsip pengelolaan risiko Padi Capital Group.",
+});
 
 const stages = [
   { number: "01", title: "Saring", description: "Kesesuaian dengan arah Grup, ukuran investasi, dan aturan konflik kepentingan." },

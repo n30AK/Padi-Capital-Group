@@ -1,18 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircleDot, Eye, Gauge, Handshake, Scale, ShieldCheck, Sprout, Users, WalletCards } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
 import { strategicPillars, values } from "@/data/site";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
-import { imageSrc } from "@/lib/paths";
+import { ResponsiveImage } from "@/components/responsive-image";
 
 export default function HomePage() {
   return (
     <>
       <section className="grain relative flex min-h-[720px] items-end overflow-hidden bg-forest-deep text-rice lg:h-[92svh] lg:min-h-[780px]">
-        <Image
-          src={imageSrc("/images/hero-terraces.jpg")}
+        <ResponsiveImage
+          name="hero-terraces"
           alt="Teras sawah Indonesia saat matahari terbit"
           fill
           priority
@@ -152,7 +151,7 @@ export default function HomePage() {
         <div className="container-wide grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-20">
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-              <Image src={imageSrc("/images/leadership.jpg")} alt="Ruang rapat korporat modern bernuansa hijau" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <ResponsiveImage name="leadership" alt="Ruang rapat korporat modern bernuansa hijau" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-8 -right-3 max-w-[260px] rounded-2xl bg-gold p-6 text-forest shadow-float md:-right-8 md:max-w-xs md:p-8">
               <ShieldCheck className="h-7 w-7" strokeWidth={1.5} />

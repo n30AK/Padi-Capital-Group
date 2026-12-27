@@ -31,3 +31,6 @@ yarn-error.log*
 
 # static exports and internal deliverables (kept outside the public website)
 public/downloads/
+
+# generated responsive image variants (see scripts/optimize_images.mjs)
+public/images/optimized/

@@ -1,8 +1,12 @@
-"""Crawl internal links on the local Padi Capital Group website.
+"""Crawl internal links and assets on the local Padi Capital Group website.
 
 Usage: python scripts/check_site_links.py [BASE_URL]
 The crawler follows internal href values, ignores fragments and external URLs,
 and fails on any internal destination that does not return HTTP 200.
+
+Selain tautan halaman, aset yang dirujuk juga diperiksa: `img[src]`,
+`img[srcset]`, `source[srcset]`, `link[href]`, dan `script[src]`. Ini menangkap
+kasus seperti varian gambar yang belum dihasilkan saat build.
 """
 
 from html.parser import HTMLParser
@@ -16,18 +20,47 @@ START = BASE + "/"
 MAX_PAGES = 100
 
 
+ASSET_TAGS = {
+    "img": ("src", "srcset"),
+    "source": ("src", "srcset"),
+    "link": ("href",),
+    "script": ("src",),
+}
+
+
+def split_srcset(value: str) -> list[str]:
+    """Urai nilai srcset menjadi daftar URL (buang deskriptor lebar/kepadatan)."""
+    urls = []
+    for candidate in value.split(","):
+        parts = candidate.strip().split()
+        if parts:
+            urls.append(parts[0])
+    return urls
+
+
 class LinkParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.hrefs = []
+        self.assets = []
 
     def handle_starttag(self, tag, attrs):
-        if tag != "a":
-            return
         values = dict(attrs)
-        href = values.get("href")
-        if href:
-            self.hrefs.append(href)
+
+        if tag == "a":
+            href = values.get("href")
+            if href:
+                self.hrefs.append(href)
+            return
+
+        for attribute in ASSET_TAGS.get(tag, ()):
+            value = values.get(attribute)
+            if not value:
+                continue
+            if attribute == "srcset":
+                self.assets.extend(split_srcset(value))
+            else:
+                self.assets.append(value)
 
 
 def is_internal(url):
@@ -52,6 +85,8 @@ queue = [START]
 visited = set()
 checked = []
 broken = []
+asset_checked = set()
+asset_results = []
 
 while queue and len(visited) < MAX_PAGES:
     url = normalize(queue.pop(0))
@@ -76,6 +111,30 @@ while queue and len(visited) < MAX_PAGES:
 
     parser = LinkParser()
     parser.feed(body.decode("utf-8", errors="replace"))
+
+    for asset in parser.assets:
+        if asset.startswith(("data:", "mailto:", "tel:", "javascript:", "#")):
+            continue
+        absolute = normalize(urljoin(url, asset))
+        if not is_internal(absolute):
+            continue
+        if urlsplit(absolute).netloc != urlsplit(BASE).netloc:
+            continue
+        if absolute in asset_checked:
+            continue
+        asset_checked.add(absolute)
+        try:
+            status, _content_type, _body = get(absolute)
+        except HTTPError as error:
+            broken.append((absolute, f"HTTP {error.code}"))
+            continue
+        except (URLError, TimeoutError) as error:
+            broken.append((absolute, str(error)))
+            continue
+        asset_results.append((absolute, status))
+        if status != 200:
+            broken.append((absolute, f"HTTP {status}"))
+
     for href in parser.hrefs:
         if href.startswith(("mailto:", "tel:", "javascript:")):
             continue
@@ -92,6 +151,10 @@ while queue and len(visited) < MAX_PAGES:
 print(f"Checked {len(checked)} unique internal destinations across {len(visited)} URLs.")
 for url, status, content_type in checked:
     print(f"{status} {content_type.split(';')[0]:28} {url}")
+
+print(f"\nChecked {len(asset_results)} referenced assets.")
+for url, status in asset_results:
+    print(f"{status} asset  {url}")
 
 if broken:
     print("\nBroken links:")

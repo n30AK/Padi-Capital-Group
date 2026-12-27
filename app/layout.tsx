@@ -5,25 +5,62 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { withBasePath } from "@/lib/paths";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://padicapital.example";
+import {
+  absoluteUrl,
+  defaultDescription,
+  defaultTitle,
+  ogImagePath,
+  siteName,
+  siteUrl,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Padi Capital Group | Satu Induk, Banyak Kekuatan",
-    template: "%s | Padi Capital Group",
+    default: defaultTitle,
+    template: `%s | ${siteName}`,
   },
-  description:
-    "Profil perusahaan induk Padi Capital Group: strategi portofolio, tata kelola, dan keberlanjutan untuk langkah nasional menuju skala internasional.",
-  keywords: ["Padi Capital Group", "holding company", "investasi", "tata kelola", "portofolio", "Indonesia"],
-  icons: { icon: withBasePath("/icon.svg") },
+  description: defaultDescription,
+  applicationName: siteName,
+  keywords: [
+    "Padi Capital Group",
+    "holding company",
+    "investasi",
+    "tata kelola",
+    "portofolio",
+    "Indonesia",
+  ],
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  publisher: siteName,
+  alternates: { canonical: "/" },
+  icons: { icon: withBasePath("/icon.svg"), shortcut: withBasePath("/icon.svg") },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
   openGraph: {
-    title: "Padi Capital Group",
-    description: "Membangun nilai yang tumbuh bersama Indonesia dan berdaya di panggung dunia.",
-    siteName: "Padi Capital Group",
-    locale: "id_ID",
     type: "website",
+    url: siteUrl,
+    siteName,
+    locale: "id_ID",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [
+      {
+        url: absoluteUrl(ogImagePath),
+        width: 1200,
+        height: 630,
+        alt: "Padi Capital Group — satu induk, banyak kekuatan.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [absoluteUrl(ogImagePath)],
   },
 };
 

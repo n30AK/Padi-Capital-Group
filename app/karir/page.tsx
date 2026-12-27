@@ -4,8 +4,13 @@ import { ArrowRight, Compass, Layers3, Sprout, Users } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Karir", description: "Filosofi organisasi, pengembangan kapabilitas, dan cara seleksi Padi Capital Group." };
+export const metadata: Metadata = pageMetadata({
+  path: "/karir",
+  title: "Karir",
+  description: "Filosofi organisasi, pengembangan kapabilitas, dan cara seleksi Padi Capital Group.",
+});
 
 const process = [
   { title: "Eksplorasi awal", description: "Kami memahami motivasi, pengalaman, dan keselarasan dengan peran." },

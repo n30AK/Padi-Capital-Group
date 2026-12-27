@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-# Sitemap will be enabled after the production domain is assigned.

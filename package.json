@@ -4,13 +4,18 @@
   "private": true,
   "description": "Company blueprint and corporate website for Padi Capital Group",
   "scripts": {
+    "optimize:images": "node scripts/optimize_images.mjs",
+    "predev": "npm run optimize:images",
     "dev": "next dev -H 0.0.0.0",
+    "prebuild": "npm run optimize:images",
     "build": "next build",
+    "prebuild:static": "npm run optimize:images",
     "build:static": "STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/Padi-Capital-Group next build",
     "preview:static": "python3 scripts/serve_static.py",
     "check:links": "python3 scripts/check_site_links.py",
     "start": "next start -H 0.0.0.0",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "audit:a11y": "python3 scripts/audit_a11y.py out"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -29,6 +34,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.31",
     "postcss": "^8.4.49",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
   }

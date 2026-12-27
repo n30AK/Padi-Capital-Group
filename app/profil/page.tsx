@@ -5,8 +5,13 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
 import { strategicPillars } from "@/data/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Profil Grup", description: "Maksud, model kepemilikan, dan arah pembentukan Padi Capital Group." };
+export const metadata: Metadata = pageMetadata({
+  path: "/profil",
+  title: "Profil Grup",
+  description: "Maksud, model kepemilikan, dan arah pembentukan Padi Capital Group.",
+});
 
 const roadmap = [
   { phase: "Fase 01", period: "0–6 bulan", title: "Rumuskan & Resmikan", description: "Tetapkan visi, model kepemilikan, struktur legal, anggaran dasar, tata kelola, dan tim inti." },

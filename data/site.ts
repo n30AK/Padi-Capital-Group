@@ -28,7 +28,7 @@ export const strategicPillars = [
 export const portfolioSectors = [
   {
     id: "pangan",
-    image: "/images/sector-food.jpg",
+    imageName: "sector-food",
     alt: "Hamparan padi dan sawah bernuansa hijau emas",
     title: "Pangan & Agribisnis",
     subtitle: "Ketahanan pangan dan kemitraan",
@@ -39,7 +39,7 @@ export const portfolioSectors = [
   },
   {
     id: "infrastruktur",
-    image: "/images/sector-infrastructure.jpg",
+    imageName: "sector-infrastructure",
     alt: "Hub logistik dan pelabuhan Indonesia saat fajar dengan geometri kontainer",
     title: "Infrastruktur & Energi",
     subtitle: "Fondasi pertumbuhan ekonomi",
@@ -50,7 +50,7 @@ export const portfolioSectors = [
   },
   {
     id: "digital",
-    image: "/images/sector-digital.jpg",
+    imageName: "sector-digital",
     alt: "Jalur data dan kota Indonesia saat senja sebagai representasi layanan digital",
     title: "Digital & Layanan",
     subtitle: "Kapasitas untuk skala baru",

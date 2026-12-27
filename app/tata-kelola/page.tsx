@@ -4,8 +4,13 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
 import { governanceBodies } from "@/data/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Tata Kelola", description: "Kerangka kepemilikan, pembagian wewenang, manajemen risiko, audit, etika, dan kepatuhan Padi Capital Group." };
+export const metadata: Metadata = pageMetadata({
+  path: "/tata-kelola",
+  title: "Tata Kelola",
+  description: "Kerangka kepemilikan, pembagian wewenang, manajemen risiko, audit, etika, dan kepatuhan Padi Capital Group.",
+});
 
 const lines = [
   { number: "01", title: "Pengelola", description: "Unit usaha dan fungsi bisnis memiliki serta menjalankan risiko dalam aktivitas sehari-hari.", icon: Users },

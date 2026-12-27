@@ -3,8 +3,13 @@ import { Clock3, MapPin, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { ContactTopicForm } from "@/components/contact-form-wrapper";
 import { contactChannels } from "@/data/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Kontak", description: "Kanal komunikasi dan formulir awal Padi Capital Group." };
+export const metadata: Metadata = pageMetadata({
+  path: "/kontak",
+  title: "Kontak",
+  description: "Kanal komunikasi dan formulir awal Padi Capital Group.",
+});
 
 export default function ContactPage() {
   return (

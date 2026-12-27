@@ -75,7 +75,7 @@ export function SiteFooter() {
             </Link>
             <div className="flex gap-5 text-[0.68rem] text-rice/55">
               <span>© 2026 Padi Capital Group</span>
-              <span className="text-rice/35">Build {buildId}</span>
+              <span className="text-rice/60">Build {buildId}</span>
               <Link href="/kontak#kebijakan" className="hover:text-gold">Privasi</Link>
               <Link href="/tata-kelola" className="hover:text-gold">Etika</Link>
             </div>

@@ -55,13 +55,28 @@ Buka `http://localhost:3000`.
 Perintah lain:
 
 ```bash
-npm run build    # build final dan validasi TypeScript
-npm run start    # menjalankan hasil build
-npm run lint     # pemeriksaan gaya kode
-python scripts/check_site_links.py  # audit tautan setelah server berjalan
+npm run build         # build final dan validasi TypeScript
+npm run start         # menjalankan hasil build
+npm run lint          # pemeriksaan gaya kode
+npm run audit:a11y    # audit aksesibilitas statis pada folder out/
+python scripts/check_site_links.py  # audit tautan + aset setelah server berjalan
 ```
 
-Tidak ada variabel rahasia atau basis data yang diperlukan untuk menjalankan website konsep ini.
+Tidak ada variabel rahasia yang diperlukan untuk menjalankan website konsep ini. Formulir kontak memakai kunci *publishable* Supabase yang memang dirancang untuk sisi klien.
+
+### Gambar
+
+Berkas asli disimpan di `source-images/` dan **tidak ikut ter-deploy**. Saat build, `scripts/optimize_images.mjs` menghasilkan varian responsif WebP + AVIF ke `public/images/optimized/`, lalu `components/responsive-image.tsx` menyusun `srcSet` agar peramban hanya mengunduh lebar yang dibutuhkan.
+
+```bash
+npm run optimize:images   # juga berjalan otomatis sebelum dev/build
+```
+
+Berkas Open Graph 1200x630 dibuat terpisah:
+
+```bash
+node scripts/generate_og_image.mjs
+```
 
 Sebelum deployment publik, salin `.env.example` menjadi `.env.local` dan tetapkan `NEXT_PUBLIC_SITE_URL` ke domain publik resmi.
 
@@ -110,17 +125,20 @@ data/                   # konten situs terstruktur
 lib/                    # helper basePath dan gambar
 docs/                   # dokumen perencanaan internal
 deliverables/           # paket ZIP, model Excel, dan template CSV
-public/images/          # aset visual
-scripts/                # audit tautan dan preview statis
+source-images/          # foto asli (tidak ikut ter-deploy)
+public/images/          # varian teroptimasi + gambar Open Graph
+supabase/               # migrasi database dan edge function notifikasi
+scripts/                # optimasi gambar, audit tautan, audit aksesibilitas
 ```
 
 ## Catatan Penting Publikasi
 
-1. **Formulir kontak tersambung ke Supabase.** Pesan tersimpan di tabel `public.contact_messages` (skema: `supabase/migrations/20261227000000_create_contact_messages.sql`). Tabel memakai Row Level Security: pengunjung hanya dapat `INSERT`, tidak dapat membaca. Buka Supabase Dashboard → Table Editor → `contact_messages` untuk membaca pesan masuk.
-2. **Metadata domain memakai placeholder.** Ganti dengan domain publik sebelum mengaktifkan canonical, sitemap, dan Open Graph.
-3. **Konten perlu validasi.** Nama badan, struktur organ, klaim merek, regulasi, transaksi, dan materi eksternal harus ditinjau oleh penasihat yang berwenang.
-4. **Gambar bukan bukti kepemilikan.** Semua citra bersifat ilustratif.
-5. **Belum ada integrasi pihak ketiga lainnya.** Analytics, CRM, CMS, email, dan sistem pembayaran tidak diaktifkan.
+1. **Formulir kontak tersambung ke Supabase.** Pesan tersimpan di tabel `public.contact_messages` (skema: `supabase/migrations/`). Tabel memakai Row Level Security: pengunjung hanya dapat `INSERT`, tidak dapat membaca. Buka Supabase Dashboard → Table Editor → `contact_messages` untuk membaca pesan masuk.
+2. **Notifikasi email.** Trigger `trg_notify_contact` memanggil edge function `notify-contact` (kode: `supabase/functions/notify-contact/index.ts`) setiap ada pesan baru. Agar email terkirim, isi tiga secret di Supabase →Edge Functions: `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM`. Selama belum diisi, fungsi tetap berjalan dan mencatat status `dilewati` di tabel `notification_log` — pesan tidak pernah hilang. Secret `WEBHOOK_SECRET` sudah diset dan disimpan di Vault.
+3. **Metadata domain.** `NEXT_PUBLIC_SITE_URL` di-set oleh workflow ke URL GitHub Pages. Ganti nilainya bila pindah ke domain kustom; canonical, sitemap, robots, dan Open Graph mengikutinya otomatis.
+4. **Konten perlu validasi.** Nama badan, struktur organ, klaim merek, regulasi, transaksi, dan materi eksternal harus ditinjau oleh penasihat yang berwenang.
+5. **Gambar bukan bukti kepemilikan.** Semua citra bersifat ilustratif.
+6. **Belum ada integrasi pihak ketiga lainnya.** Analytics, CRM, CMS, dan sistem pembayaran tidak diaktifkan.
 
 ## Usulan Prioritas Berikutnya
 

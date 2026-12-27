@@ -1,12 +1,16 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import { Droplets, Leaf, Scale, ShieldCheck, Users } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
-import { imageSrc } from "@/lib/paths";
+import { ResponsiveImage } from "@/components/responsive-image";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Keberlanjutan", description: "Kerangka lingkungan, sosial, dan tata kelola untuk penciptaan nilai jangka panjang Padi Capital Group." };
+export const metadata: Metadata = pageMetadata({
+  path: "/keberlanjutan",
+  title: "Keberlanjutan",
+  description: "Kerangka lingkungan, sosial, dan tata kelola untuk penciptaan nilai jangka panjang Padi Capital Group.",
+});
 
 const pillars = [
   { icon: Leaf, title: "Lingkungan", subtitle: "Efisiensi & keberlanjutan sumber daya", topics: ["Energi dan emisi", "Air dan limbah", "Ketahanan rantai pasok", "Keanekaragaman hayati sesuai sektor"], metrics: ["Intensitas energi", "Emisi terinventarisasi", "Limbah tertangani", "Pengadaan berkelanjutan"] },
@@ -35,7 +39,7 @@ export default function SustainabilityPage() {
       <section className="bg-cream pb-24 pt-10 md:pb-32">
         <div className="container-wide">
           <div className="relative aspect-[16/8] overflow-hidden rounded-[2rem]">
-            <Image src={imageSrc("/images/sustainability.jpg")} alt="Tanaman padi yang sehat pada pagi hari" fill priority sizes="100vw" className="object-cover" />
+            <ResponsiveImage name="sustainability" alt="Tanaman padi yang sehat pada pagi hari" fill priority sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/60 to-transparent" />
             <div className="absolute bottom-6 left-6 max-w-md rounded-xl bg-forest-deep/70 p-6 text-rice backdrop-blur-md md:bottom-10 md:left-10 md:p-8"><p className="eyebrow text-gold">Prinsip Kerja</p><p className="mt-3 text-xl font-medium leading-snug tracking-[-0.025em]">Dampak diperhitungkan sejak keputusan investasi, bukan ditambahkan setelah bisnis berjalan.</p></div>
           </div>

@@ -222,9 +222,10 @@ p {
 }
 
 .field:focus {
-  border-color: #5e8068;
-  box-shadow: 0 0 0 3px rgba(94, 128, 104, 0.14);
-  outline: none;
+  border-color: #55755f;
+  box-shadow: 0 0 0 3px rgba(85, 117, 95, 0.35);
+  outline: 2px solid #12372b;
+  outline-offset: 2px;
 }
 
 .no-scrollbar {

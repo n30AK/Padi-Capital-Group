@@ -1,0 +1,441 @@
+{
+  "hero-terraces": {
+    "source": "/images/hero-terraces.jpg",
+    "width": 2720,
+    "height": 1530,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600,
+      2000,
+      2720
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 270,
+        "format": "webp"
+      },
+      {
+        "width": 480,
+        "height": 270,
+        "format": "avif"
+      },
+      {
+        "width": 768,
+        "height": 432,
+        "format": "webp"
+      },
+      {
+        "width": 768,
+        "height": 432,
+        "format": "avif"
+      },
+      {
+        "width": 1200,
+        "height": 675,
+        "format": "webp"
+      },
+      {
+        "width": 1200,
+        "height": 675,
+        "format": "avif"
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "format": "webp"
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "format": "avif"
+      },
+      {
+        "width": 2000,
+        "height": 1125,
+        "format": "webp"
+      },
+      {
+        "width": 2000,
+        "height": 1125,
+        "format": "avif"
+      },
+      {
+        "width": 2720,
+        "height": 1530,
+        "format": "webp"
+      },
+      {
+        "width": 2720,
+        "height": 1530,
+        "format": "avif"
+      }
+    ]
+  },
+  "leadership": {
+    "source": "/images/leadership.jpg",
+    "width": 2720,
+    "height": 1530,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600,
+      2000,
+      2720
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 270,
+        "format": "webp"
+      },
+      {
+        "width": 480,
+        "height": 270,
+        "format": "avif"
+      },
+      {
+        "width": 768,
+        "height": 432,
+        "format": "webp"
+      },
+      {
+        "width": 768,
+        "height": 432,
+        "format": "avif"
+      },
+      {
+        "width": 1200,
+        "height": 675,
+        "format": "webp"
+      },
+      {
+        "width": 1200,
+        "height": 675,
+        "format": "avif"
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "format": "webp"
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "format": "avif"
+      },
+      {
+        "width": 2000,
+        "height": 1125,
+        "format": "webp"
+      },
+      {
+        "width": 2000,
+        "height": 1125,
+        "format": "avif"
+      },
+      {
+        "width": 2720,
+        "height": 1530,
+        "format": "webp"
+      },
+      {
+        "width": 2720,
+        "height": 1530,
+        "format": "avif"
+      }
+    ]
+  },
+  "sector-digital": {
+    "source": "/images/sector-digital.jpg",
+    "width": 2336,
+    "height": 1752,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600,
+      2000,
+      2336
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 360,
+        "format": "webp"
+      },
+      {
+        "width": 480,
+        "height": 360,
+        "format": "avif"
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "format": "webp"
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "format": "avif"
+      },
+      {
+        "width": 1200,
+        "height": 900,
+        "format": "webp"
+      },
+      {
+        "width": 1200,
+        "height": 900,
+        "format": "avif"
+      },
+      {
+        "width": 1600,
+        "height": 1200,
+        "format": "webp"
+      },
+      {
+        "width": 1600,
+        "height": 1200,
+        "format": "avif"
+      },
+      {
+        "width": 2000,
+        "height": 1500,
+        "format": "webp"
+      },
+      {
+        "width": 2000,
+        "height": 1500,
+        "format": "avif"
+      },
+      {
+        "width": 2336,
+        "height": 1752,
+        "format": "webp"
+      },
+      {
+        "width": 2336,
+        "height": 1752,
+        "format": "avif"
+      }
+    ]
+  },
+  "sector-food": {
+    "source": "/images/sector-food.jpg",
+    "width": 1752,
+    "height": 2336,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600,
+      1752
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 640,
+        "format": "webp"
+      },
+      {
+        "width": 480,
+        "height": 640,
+        "format": "avif"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "format": "webp"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "format": "avif"
+      },
+      {
+        "width": 1200,
+        "height": 1600,
+        "format": "webp"
+      },
+      {
+        "width": 1200,
+        "height": 1600,
+        "format": "avif"
+      },
+      {
+        "width": 1600,
+        "height": 2133,
+        "format": "webp"
+      },
+      {
+        "width": 1600,
+        "height": 2133,
+        "format": "avif"
+      },
+      {
+        "width": 1752,
+        "height": 2336,
+        "format": "webp"
+      },
+      {
+        "width": 1752,
+        "height": 2336,
+        "format": "avif"
+      }
+    ]
+  },
+  "sector-infrastructure": {
+    "source": "/images/sector-infrastructure.jpg",
+    "width": 2336,
+    "height": 1752,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600,
+      2000,
+      2336
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 360,
+        "format": "webp"
+      },
+      {
+        "width": 480,
+        "height": 360,
+        "format": "avif"
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "format": "webp"
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "format": "avif"
+      },
+      {
+        "width": 1200,
+        "height": 900,
+        "format": "webp"
+      },
+      {
+        "width": 1200,
+        "height": 900,
+        "format": "avif"
+      },
+      {
+        "width": 1600,
+        "height": 1200,
+        "format": "webp"
+      },
+      {
+        "width": 1600,
+        "height": 1200,
+        "format": "avif"
+      },
+      {
+        "width": 2000,
+        "height": 1500,
+        "format": "webp"
+      },
+      {
+        "width": 2000,
+        "height": 1500,
+        "format": "avif"
+      },
+      {
+        "width": 2336,
+        "height": 1752,
+        "format": "webp"
+      },
+      {
+        "width": 2336,
+        "height": 1752,
+        "format": "avif"
+      }
+    ]
+  },
+  "sustainability": {
+    "source": "/images/sustainability.jpg",
+    "width": 2720,
+    "height": 1530,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600,
+      2000,
+      2720
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 270,
+        "format": "webp"
+      },
+      {
+        "width": 480,
+        "height": 270,
+        "format": "avif"
+      },
+      {
+        "width": 768,
+        "height": 432,
+        "format": "webp"
+      },
+      {
+        "width": 768,
+        "height": 432,
+        "format": "avif"
+      },
+      {
+        "width": 1200,
+        "height": 675,
+        "format": "webp"
+      },
+      {
+        "width": 1200,
+        "height": 675,
+        "format": "avif"
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "format": "webp"
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "format": "avif"
+      },
+      {
+        "width": 2000,
+        "height": 1125,
+        "format": "webp"
+      },
+      {
+        "width": 2000,
+        "height": 1125,
+        "format": "avif"
+      },
+      {
+        "width": 2720,
+        "height": 1530,
+        "format": "webp"
+      },
+      {
+        "width": 2720,
+        "height": 1530,
+        "format": "avif"
+      }
+    ]
+  }
+}

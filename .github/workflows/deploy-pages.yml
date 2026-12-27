@@ -53,7 +53,12 @@ jobs:
         run: npm run lint
 
       - name: Build static export
+        # `prebuild:static` menjalankan scripts/optimize_images.mjs lebih dulu
+        # sehingga varian WebP/AVIF ikut ter-build.
         run: npm run build:static
+
+      - name: Audit aksesibilitas statis
+        run: npm run audit:a11y
 
       - name: Configure Pages
         id: pages
