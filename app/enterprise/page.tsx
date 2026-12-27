@@ -100,7 +100,7 @@ export default function EnterprisePage() {
           </div>
           <div className="mt-16 grid gap-6 border-t border-rice/15 pt-10 md:grid-cols-[1fr_1.4fr]">
             <LockKeyhole className="h-8 w-8 text-gold" strokeWidth={1.2} />
-            <div><h3 className="text-xl font-medium">Kontrol minimum sebelum produksi</h3><p className="mt-3 text-sm leading-7 text-rice/55">Autentikasi multifaktor untuk akses istimewa, pemisahan tugas, enkripsi data, pencadangan terpisah, pemantauan keamanan, pengeloaan vendor, pengujian penetrasi, serta prosedur respons insiden harus diuji—bukan hanya tercantum dalam dokumen.</p></div>
+            <div><h3 className="text-xl font-medium">Kontrol minimum sebelum rilis</h3><p className="mt-3 text-sm leading-7 text-rice/55">Autentikasi multifaktor untuk akses istimewa, pemisahan tugas, enkripsi data, pencadangan terpisah, pemantauan keamanan, pengeloaan vendor, pengujian penetrasi, serta prosedur respons insiden harus diuji—bukan hanya tercantum dalam dokumen.</p></div>
           </div>
         </div>
       </section>

@@ -115,7 +115,7 @@ Shared services hanya dibentuk bila memenuhi minimal satu kriteria: skala yang j
 
 Sektor berikut adalah kawasan riset, bukan komitmen investasi:
 
-1. **Pangan dan agribisnis:** produktivitas, pengolahan bernilai tambah, rantai dingin, distribusi, dan teknologi.
+1. **Pangan dan agribisnis:** ketahanan pangan, distribusi, kemitraan rantai pasok, dan teknologi pertanian.
 2. **Infrastruktur dan energi:** logistik, infrastruktur digital, efisiensi energi, serta transisi yang layak secara komersial.
 3. **Digital dan layanan:** layanan digital, kesehatan, pendidikan vokasi, jasa profesional, dan platform efisiensi usaha.
 
@@ -173,7 +173,7 @@ Setiap entitas mempunyai **value creation plan** yang diturunkan dari tesis inve
 | Palang | Contoh isu | Luaran yang diukur |
 |---|---|---|
 | Pertumbuhan | Segmentasi pelanggan, harga, saluran, ekspansi geografis | Margin kontribusi, retensi, kualitas pendapatan |
-| Operasi | Kapasitas, kualitas, ketidaksesuaian, biaya proses | Produktivitas, utilisasi, biaya per unit |
+| Operasi | Kapasitas, kualitas, ketidaksesuaian, biaya layanan | Efisiensi, utilisasi, biaya per unit |
 | Modal kerja | Piutang, persediaan, proses tagih dan belanja | Perputaran modal kerja dan arus kas operasi |
 | Teknologi | Visibilitas, otomatisasi, integrasi, keamanan | Waktu tutup, kesalahan, waktu proses |
 | Organisasi | Peran kunci, kinerja, kompetensi, suksesi | Kualitas eksekusi dan ketahanan kepemimpinan |
@@ -306,7 +306,7 @@ Tidak ada klaim “hijau”, “netral”, “berkelanjutan”, atau dampak sosi
 | 1. Ekspor/dagang | Uji permintaan dan keandalan pasokan | Unit ekonomi, kepatuhan, dan penerimaan pelanggan terbukti |
 | 2. Kemitraan | Distributor, agen, kontrak layanan, atau kerja sama proyek | Tata kelola mitra, kontrak, dan reputasi dapat diawasi |
 | 3. Pendanaan bersama | Patungan atau investasi minoritas | Hak pengawasan, tata kelola, dan jalan keluar jelas |
-| 4. Kehadiran operasional | Kantor, fasilitas, atau anak perusahaan asing | Modal, SDM, legal, pajak, data, dan risiko siap |
+| 4. Kehadiran operasional | Kantor, kehadiran fisik, atau anak perusahaan asing | Modal, SDM, legal, pajak, data, dan risiko siap |
 | 5. Konsolidasi regional | Beberapa pasar dengan model manajemen lintas negara | Kapabilitas pusat dan pembelajaran lintas pasar terbukti |
 
 **Prinsip:** tidak membuka entitas asing hanya untuk citra. Setiap kehadiran harus menjawab kebutuhan pelanggan, sumber daya, atau keunggulan operasional yang nyata.

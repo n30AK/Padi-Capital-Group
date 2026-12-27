@@ -204,15 +204,15 @@ Target harus diuji pada perangkat kelas bawah dan jaringan seluler, bukan hanya 
 - Satu `h1` utama per halaman.
 - Judul dan deskripsi unik.
 - URL deskriptif dan stabil.
-- Sitemap dan `robots.txt` diaktifkan setelah domain produksi ditetapkan.
-- Canonical dan Open Graph diisi dari URL produksi.
+- Sitemap dan `robots.txt` diaktifkan setelah domain publik ditetapkan.
+- Canonical dan Open Graph diisi dari URL publik.
 - Structured data hanya mencantumkan fakta yang terverifikasi.
 - Konten konsep diberi tanggal dan status agar tidak usang.
 
 ### Privasi dan keamanan website
 
 - Jangan memasukkan data pribadi pengguna ke URL atau query string.
-- Formulir produksi menggunakan HTTPS, validasi server, proteksi spam, kontrol unggahan, dan kebijakan retensi.
+- Formulir publik menggunakan HTTPS, validasi server, proteksi spam, kontrol unggahan, dan kebijakan retensi.
 - Cookie non-esensial hanya setelah dasar dan persetujuan yang diperlukan.
 - Header keamanan, CSP, dependency updates, backup, dan monitoring diterapkan pada deployment.
 - Jangan menggunakan formulir demonstrasi untuk informasi rahasia.
@@ -266,7 +266,7 @@ Target harus diuji pada perangkat kelas bawah dan jaringan seluler, bukan hanya 
 
 ## 9. Keputusan yang Masih Terbuka
 
-- Domain produksi dan struktur URL internasional.
+- Domain publik dan struktur URL internasional.
 - Bahasa Inggris penuh atau hanya halaman tertentu.
 - Nama dan jabatan juru bicara resmi.
 - Kanal media, investor, karier, dan whistleblowing.

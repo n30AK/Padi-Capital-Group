@@ -29,12 +29,12 @@ export const portfolioSectors = [
   {
     id: "pangan",
     image: "/images/sector-food.jpg",
-    alt: "Fasilitas pengolahan padi modern dengan tekstur padi dan sawah bernuansa hijau emas",
+    alt: "Hamparan padi dan sawah bernuansa hijau emas",
     title: "Pangan & Agribisnis",
-    subtitle: "Dari hulu hingga hilir",
+    subtitle: "Ketahanan pangan dan kemitraan",
     description:
-      "Kawasan investasi yang dapat dipelajari: produktivitas pangan, pengolahan bernilai tambah, rantai dingin, distribusi, dan teknologi pertanian.",
-    themes: ["Ketahanan pangan", "Nilai tambah hilir", "Adopsi teknologi"],
+      "Kawasan investasi yang dapat dipelajari: ketahanan pangan, distribusi, kemitraan rantai pasok, dan teknologi pertanian.",
+    themes: ["Ketahanan pangan", "Kemitraan rantai pasok", "Adopsi teknologi"],
     thesis: "Memperkuat rantai nilai domestik tanpa mengorbankan keberlanjutan sumber daya dan kesejahteraan petani.",
   },
   {

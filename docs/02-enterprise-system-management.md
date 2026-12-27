@@ -44,7 +44,7 @@ Enterprise system dikelola sebagai **sistem operasi perusahaan**, bukan proyek T
 - **Executive Steering Committee:** prioritas, anggaran, risiko, dan keputusan lintas fungsi.
 - **Enterprise Architecture Board:** prinsip arsitektur, standar, pengecualian, dan konvergensi.
 - **Data Governance Council:** definisi metrik, pemilik data, kualitas, akses, dan retensi.
-- **Change Advisory Board:** rilis, risiko perubahan, jadwal, dan kesiapan produksi.
+- **Change Advisory Board:** rilis, risiko perubahan, jadwal, dan kesiapan rilis.
 - **Security & Privacy Forum:** ancaman, insiden, pemrosesan data, vendor, dan kontrol.
 - **Business Process Owners:** desain proses, SOP, kontrol, dan manfaat bisnis.
 - **Product Teams:** backlog, delivery, penggunaan, dan peningkatan berkelanjutan.
@@ -369,7 +369,7 @@ Angka RTO/RPO tidak ditetapkan generik; ditentukan dari analisis dampak bisnis, 
 - Standar, normal, dan darurat dikelola berbeda.
 - Rilis besar mempunyai rencana rollback, komunikasi, dan kesiapan pengguna.
 - Perubahan skema data diperiksa terhadap laporan dan integrasi.
-- Fitur baru tidak langsung dianggap berhasil hanya karena berproduksi.
+- Fitur baru tidak langsung dianggap berhasil hanya karena dirilis.
 
 ---
 
@@ -428,7 +428,7 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | Definisi metrik | I | C | C | A/R | C | I |
 | Kualitas sumber data | I | C | I | C | A/R | I |
 | Kebijakan keamanan | I | A/R | R | C | C | I |
-| Akses produksi | I | A/R | C | C | C | I |
+| Akses operasional | I | A/R | C | C | C | I |
 | Uji efektivitas kontrol | I | C | C | C | R | A/R |
 | Insiden siber | I | A/R | R | C | C | I |
 | Keputusan investasi TI | A | R | C | C | R | I |
@@ -493,7 +493,7 @@ Bobot adalah contoh awal. Produk dengan temuan keamanan material tidak boleh lol
 | Perlawanan pengguna | Libatkan proses owner, desain peran, latihan, dan dukungan |
 | Vendor lock-in | Ekspor, API, dokumentasi, rencana keluar, kontrak |
 | Migrasi gagal | Profiling, rehearsal, reconciliation, rollback |
-| Keamanan ditambahkan belakangan | Threat model dan security acceptance sebelum produksi |
+| Keamanan ditambahkan belakangan | Threat model dan security acceptance sebelum rilis |
 | Biaya tersembunyi | TCO dan biaya keluar dievaluasi sejak awal |
 
 ---

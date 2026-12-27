@@ -25,7 +25,7 @@ export default function ContactPage() {
         </div>
       </section>
       <section id="kebijakan" className="scroll-mt-28 border-t border-ink/10 bg-rice py-16">
-        <div className="container-wide max-w-4xl"><p className="eyebrow text-moss">Pratinjau Kebijakan Privasi</p><h2 className="mt-4 text-2xl font-medium tracking-[-0.03em] text-forest">Data pada versi saat ini</h2><p className="mt-4 text-sm leading-7 text-ink/65">Formulir kontak merupakan komponen demonstrasi yang berjalan di peramban. Data masukan tidak dikirim ke server, tidak disimpan pada basis data, dan akan hilang ketika halaman ditutup atau formulir direset. Kebijakan privasi final, dasar pemrosesan, masa retensi, hak subjek data, dan vendor yang terlibat harus disusun sebelum kanal produksi diaktifkan.</p></div>
+        <div className="container-wide max-w-4xl"><p className="eyebrow text-moss">Pratinjau Kebijakan Privasi</p><h2 className="mt-4 text-2xl font-medium tracking-[-0.03em] text-forest">Data pada versi saat ini</h2><p className="mt-4 text-sm leading-7 text-ink/65">Formulir kontak merupakan komponen demonstrasi yang berjalan di peramban. Data masukan tidak dikirim ke server, tidak disimpan pada basis data, dan akan hilang ketika halaman ditutup atau formulir direset. Kebijakan privasi final, dasar pemrosesan, masa retensi, hak subjek data, dan vendor yang terlibat harus disusun sebelum kanal resmi diaktifkan.</p></div>
       </section>
     </>
   );

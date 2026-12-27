@@ -201,17 +201,17 @@ Bobot display dinaikkan (560), section title (540), dan card title (600) agar hi
 
 ### 9.1 Temuan
 
-Audit CSS produksi menunjukkan berkas gaya hanya berisi 10 KB aturan tulis tangan, dan tidak memuat satu pun utilitas Tailwind (mis. `.grid`, `.bg-forest-deep`). Penyebabnya: `app/globals.css` tidak memuat direktif `@tailwind base;`, `@tailwind components;`, dan `@tailwind utilities;`.
+Audit CSS hasil build menunjukkan berkas gaya hanya berisi 10 KB aturan tulis tangan, dan tidak memuat satu pun utilitas Tailwind (mis. `.grid`, `.bg-forest-deep`). Penyebabnya: `app/globals.css` tidak memuat direktif `@tailwind base;`, `@tailwind components;`, dan `@tailwind utilities;`.
 
 Akibatnya seluruh kelas utilitas pada markup tidak diterjemahkan menjadi CSS. Halaman tampil tanpa grid, warna latar, jarak, dan tipografi yang dirancang—walaupun struktur HTML dan tautan sudah benar.
 
 ### 9.2 Perbaikan
 
-Direktif Tailwind ditambahkan di awal `app/globals.css`, sebelum aturan kustom. Ukuran CSS produksi naik dari 10 KB menjadi 45 KB dan memuat utilitas yang diperlukan.
+Direktif Tailwind ditambahkan di awal `app/globals.css`, sebelum aturan kustom. Ukuran CSS hasil build naik dari 10 KB menjadi 45 KB dan memuat utilitas yang diperlukan.
 
 ### 9.3 Pencegahan
 
-Sebelum rilis, periksa bahwa berkas CSS produksi memuat utilitas utama:
+Sebelum rilis, periksa bahwa berkas CSS hasil build memuat utilitas utama:
 
 ```bash
 grep -c 'bg-forest-deep' .next/static/css/*.css

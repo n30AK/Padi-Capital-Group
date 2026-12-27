@@ -14,8 +14,8 @@
 - Acceptance criteria dibuat sebelum pengembangan.
 - Kontrol keamanan, privasi, audit, dan pemulihan bukan item opsional.
 - MVP membatasi cakupan, bukan mengurangi kontrol minimum.
-- Produk tidak dinyatakan selesai hanya karena tersedia di produksi; adopsi dan manfaat ikut dinilai.
-- Data contoh digunakan untuk pengembangan dan pengujian, bukan data produksi tanpa izin.
+- Produk tidak dinyatakan selesai hanya karena tersedia untuk publik; adopsi dan manfaat ikut dinilai.
+- Data contoh digunakan untuk pengembangan dan pengujian, bukan data operasional tanpa izin.
 
 ---
 
@@ -44,7 +44,7 @@
 - Otomasi kontrol.
 - Analitik atau AI setelah asesmen data, izin, evaluasi, dan kontrol selesai.
 
-**Catatan:** urutan dapat berubah berdasarkan hasil asesmen. Tidak ada tanggal produksi yang ditetapkan tanpa estimasi tim dan ketergantungan.
+**Catatan:** urutan dapat berubah berdasarkan hasil asesmen. Tidak ada tanggal rilis yang ditetapkan tanpa estimasi tim dan ketergantungan.
 
 ---
 
@@ -293,7 +293,7 @@ Item selesai bila:
 
 - Persentase item dengan acceptance criteria teruji.
 - Waktu siklus dan penyebab antrean.
-- Cacat produksi dan kembalinya insiden.
+- Cacat rilis dan kembalinya insiden.
 - Adopsi aktif pada proses target.
 - Jumlah proses kritis yang masih manual.
 - Kualitas dan kesegaran data.

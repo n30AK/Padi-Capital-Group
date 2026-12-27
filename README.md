@@ -54,7 +54,7 @@ Buka `http://localhost:3000`.
 Perintah lain:
 
 ```bash
-npm run build    # production build dan validasi TypeScript
+npm run build    # build final dan validasi TypeScript
 npm run start    # menjalankan hasil build
 npm run lint     # pemeriksaan gaya kode
 python scripts/check_site_links.py  # audit tautan setelah server berjalan
@@ -67,7 +67,7 @@ python -m pip install -r requirements-tools.txt
 python scripts/generate_financial_workbook.py
 ```
 
-Sebelum deployment publik, salin `.env.example` menjadi `.env.local` dan tetapkan `NEXT_PUBLIC_SITE_URL` ke domain produksi resmi.
+Sebelum deployment publik, salin `.env.example` menjadi `.env.local` dan tetapkan `NEXT_PUBLIC_SITE_URL` ke domain publik resmi.
 
 ### Publikasi statis (GitHub Pages)
 
@@ -123,10 +123,10 @@ public/padi-capital-group-blueprint.zip # paket dokumen siap unduh
 scripts/                # pembuatan buku kerja dan audit tautan website
 ```
 
-## Catatan Penting Produksi
+## Catatan Penting Publikasi
 
 1. **Formulir kontak masih demonstrasi.** Data tidak dikirim atau disimpan. Hubungkan ke backend/ticketing hanya setelah kebijakan privasi, retensi, keamanan, spam protection, dan kanal resmi tersedia.
-2. **Metadata domain memakai placeholder.** Ganti dengan domain produksi sebelum mengaktifkan canonical, sitemap, dan Open Graph.
+2. **Metadata domain memakai placeholder.** Ganti dengan domain publik sebelum mengaktifkan canonical, sitemap, dan Open Graph.
 3. **Konten perlu validasi.** Nama badan, struktur organ, klaim merek, regulasi, transaksi, dan materi eksternal harus ditinjau oleh penasihat yang berwenang.
 4. **Gambar bukan bukti kepemilikan.** Semua citra bersifat ilustratif.
 5. **Belum ada integrasi pihak ketiga.** Analytics, CRM, CMS, email, dan sistem pembayaran tidak diaktifkan.
@@ -138,5 +138,5 @@ scripts/                # pembuatan buku kerja dan audit tautan website
 3. Pilih satu sampai dua sektor prioritas dan bangun pipeline investasi.
 4. Tentukan CMS atau alur Git-based editorial sesuai kapasitas tim.
 5. Gunakan [Pusat Implementasi](app/implementasi/page.tsx) untuk menetapkan pemilik, jadwal, bukti penerimaan, dan keputusan setiap workstream.
-6. Siapkan lingkungan staging, domain, kebijakan privasi, dan formulir produksi.
+6. Siapkan lingkungan staging, domain, kebijakan privasi, dan formulir publik.
 7. Uji aksesibilitas, keamanan, kinerja, dan seluruh klaim sebelum peluncuran publik.
