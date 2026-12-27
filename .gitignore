@@ -35,6 +35,12 @@ public/downloads/
 # generated responsive image variants (see scripts/optimize_images.mjs)
 public/images/optimized/
 
+# cockpit internal build output (see internal/README.md)
+internal/cockpit/.next/
+internal/cockpit/out/
+internal/cockpit/next-env.d.ts
+internal/cockpit/tsconfig.tsbuildinfo
+
 # generated logo assets (see scripts/build_logo.mjs)
 public/logo/
 public/icon-*.png

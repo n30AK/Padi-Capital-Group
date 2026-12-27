@@ -12,6 +12,9 @@ const config = [
       "public/**",
       "public/downloads/**",
       "next-env.d.ts",
+      "internal/cockpit/next-env.d.ts",
+      "internal/cockpit/out/**",
+      "internal/cockpit/.next/**",
     ],
   },
 ];

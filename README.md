@@ -60,6 +60,9 @@ npm run start         # menjalankan hasil build
 npm run lint          # pemeriksaan gaya kode
 npm run audit:a11y    # audit aksesibilitas statis pada folder out/
 python scripts/check_site_links.py  # audit tautan + aset setelah server berjalan
+
+npm run cockpit:dev   # cockpit manajemen internal (aplikasi terpisah)
+npm run cockpit:build # static export cockpit ke internal/cockpit/out/
 ```
 
 Tidak ada variabel rahasia yang diperlukan untuk menjalankan website konsep ini. Formulir kontak memakai kunci *publishable* Supabase yang memang dirancang untuk sisi klien.
@@ -95,6 +98,29 @@ node scripts/generate_og_image.mjs
 ```
 
 Sebelum deployment publik, salin `.env.example` menjadi `.env.local` dan tetapkan `NEXT_PUBLIC_SITE_URL` ke domain publik resmi.
+
+### Cockpit manajemen internal
+
+Aplikasi terpisah di `internal/cockpit/` untuk manajemen: model kas, skenario dasar/tekanan,
+register asumsi, dan tata kelola model. **Tidak ditautkan dari situs publik dan tidak pernah
+masuk ke `out/`** — lihat [`internal/README.md`](internal/README.md).
+
+Pemisahan ini ditegakkan di tiga lapis:
+
+1. `next build` di root hanya membaca `app/`, sedangkan cockpit punya `app/` sendiri.
+2. Workflow Pages hanya mengunggah `out/`, dan punya langkah pemeriksa yang gagal bila ada
+   jejak `cockpit` di dalamnya.
+3. `tsconfig.json` root mengecualikan `internal/cockpit` karena aplikasinya punya
+   `tsconfig.json` sendiri.
+
+Rumus dan asumsi hanya ada di `internal/cockpit/lib/model.ts`, mengikuti
+`docs/07-model-perencanaan-modal-dan-keuangan.md`. Halaman, grafik, dan simulator memakai
+fungsi yang sama, jadi angka yang tampil selalu dapat ditelusuri ke rumus yang sama.
+
+**Status data: seluruh angka adalah contoh ilustratif yang belum diverifikasi** (7 dari 7
+asumsi, nilai dari `deliverables/templates/padi-capital-group-asumsi.csv`). Cockpit
+menampilkan status ini di banner, topbar, dan halaman register — jangan dihapus sebelum ada
+bukti.
 
 ### Publikasi statis (GitHub Pages)
 
@@ -145,6 +171,7 @@ source-images/          # foto asli + logo asli (tidak ikut ter-deploy)
 public/images/          # varian teroptimasi + gambar Open Graph
 public/logo/            # varian logo hasil build (tidak di-commit)
 supabase/               # migrasi database dan edge function notifikasi
+internal/               # cockpit manajemen internal (tidak ikut ter-deploy)
 scripts/                # logo, optimasi gambar, OG image, audit tautan, audit aksesibilitas
 ```
 

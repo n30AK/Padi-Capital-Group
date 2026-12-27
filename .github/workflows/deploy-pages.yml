@@ -58,8 +58,30 @@ jobs:
         # varian logo, WebP/AVIF, dan gambar Open Graph ikut ter-build.
         run: npm run build:static
 
+      - name: Pastikan aplikasi internal tidak ikut ter-build
+        # Cockpit internal (internal/cockpit) berisi bahasa teknis dan dokumentasi
+        # yang dilarang tampil di situs publik. Build root hanya membaca app/, dan
+        # langkah ini memastikan tidak ada yang bocor ke out/ maupun tertaut.
+        run: |
+          set -euo pipefail
+          if [ -d out/internal ] || [ -n "$(find out -iname '*cockpit*' -print -quit)" ]; then
+            echo "::error::Aplikasi internal ikut ter-build ke out/"
+            exit 1
+          fi
+          if grep -rIl --include='*.html' -e 'internal/cockpit' -e 'cockpit:dev' out; then
+            echo "::error::Situs publik menautkan ke cockpit internal"
+            exit 1
+          fi
+          echo "Bersih: tidak ada jejak cockpit internal di out/"
+
       - name: Audit aksesibilitas statis
         run: npm run audit:a11y
+
+      - name: Verifikasi cockpit internal tetap dapat di-build
+        # TIDAK diunggah ke Pages. Hanya memastikan aplikasi internal tidak rusak
+        # saat dependensi atau konfigurasi root berubah. Hasil build ada di
+        # internal/cockpit/out/ yang di-gitignore.
+        run: npm run cockpit:build
 
       - name: Configure Pages
         id: pages

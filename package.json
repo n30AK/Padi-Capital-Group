@@ -13,6 +13,8 @@
     "build": "next build",
     "prebuild:static": "npm run build:logo && npm run optimize:images && npm run generate:og",
     "build:static": "STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/Padi-Capital-Group next build",
+    "cockpit:dev": "next dev ./internal/cockpit",
+    "cockpit:build": "next build ./internal/cockpit",
     "preview:static": "python3 scripts/serve_static.py",
     "check:links": "python3 scripts/check_site_links.py",
     "start": "next start -H 0.0.0.0",
