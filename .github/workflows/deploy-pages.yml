@@ -32,6 +32,10 @@ jobs:
       NEXT_PUBLIC_BASE_PATH: /Padi-Capital-Group
       NEXT_PUBLIC_SITE_URL: https://n30ak.github.io/Padi-Capital-Group
       NEXT_PUBLIC_BUILD_ID: ${{ github.sha }}
+      # Opsional: override lewat repository variables bila project Supabase berganti.
+      # Nilai default (publishable key) sudah disematkan di lib/supabase.ts.
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

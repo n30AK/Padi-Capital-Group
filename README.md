@@ -116,11 +116,11 @@ scripts/                # audit tautan dan preview statis
 
 ## Catatan Penting Publikasi
 
-1. **Formulir kontak masih demonstrasi.** Data tidak dikirim atau disimpan. Hubungkan ke backend/ticketing hanya setelah kebijakan privasi, retensi, keamanan, spam protection, dan kanal resmi tersedia.
+1. **Formulir kontak tersambung ke Supabase.** Pesan tersimpan di tabel `public.contact_messages` (skema: `supabase/migrations/20261227000000_create_contact_messages.sql`). Tabel memakai Row Level Security: pengunjung hanya dapat `INSERT`, tidak dapat membaca. Buka Supabase Dashboard → Table Editor → `contact_messages` untuk membaca pesan masuk.
 2. **Metadata domain memakai placeholder.** Ganti dengan domain publik sebelum mengaktifkan canonical, sitemap, dan Open Graph.
 3. **Konten perlu validasi.** Nama badan, struktur organ, klaim merek, regulasi, transaksi, dan materi eksternal harus ditinjau oleh penasihat yang berwenang.
 4. **Gambar bukan bukti kepemilikan.** Semua citra bersifat ilustratif.
-5. **Belum ada integrasi pihak ketiga.** Analytics, CRM, CMS, email, dan sistem pembayaran tidak diaktifkan.
+5. **Belum ada integrasi pihak ketiga lainnya.** Analytics, CRM, CMS, email, dan sistem pembayaran tidak diaktifkan.
 
 ## Usulan Prioritas Berikutnya
 

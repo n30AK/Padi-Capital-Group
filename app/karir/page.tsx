@@ -49,7 +49,7 @@ export default function CareerPage() {
         <div className="container-wide">
           <SectionHeading eyebrow="Standar Seleksi" title="Seleksi yang menghargai waktu dan martabat." description="Seleksi dijalankan dengan kriteria yang relevan, konsisten, bebas diskriminasi, dan berbasis bukti." />
           <div className="mt-14 grid gap-8 md:grid-cols-4">{process.map((step, index) => <div key={step.title} className="border-t-2 border-gold pt-6"><span className="text-xs font-bold text-gold-deep">0{index + 1}</span><h3 className="mt-6 text-xl font-semibold text-forest">{step.title}</h3><p className="mt-3 text-sm leading-7 text-ink/65">{step.description}</p></div>)}</div>
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-ink/10 bg-cream p-7 md:flex-row md:items-center md:p-9"><p className="max-w-2xl text-sm leading-7 text-ink/65">Ketertarikan dapat disampaikan melalui formulir kontak dengan topik Karier. Pengiriman pada situs ini masih berupa demonstrasi antarmuka; gunakan kanal resmi setelah diumumkan.</p><Link href="/kontak?topik=karier" className="btn btn-primary shrink-0">Buka Formulir <ArrowRight className="h-4 w-4" /></Link></div>
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-ink/10 bg-cream p-7 md:flex-row md:items-center md:p-9"><p className="max-w-2xl text-sm leading-7 text-ink/65">Ketertarikan dapat disampaikan melalui formulir kontak dengan topik Karier. Pesan Anda akan tercatat dan ditinjau oleh tim.</p><Link href="/kontak?topik=karier" className="btn btn-primary shrink-0">Buka Formulir <ArrowRight className="h-4 w-4" /></Link></div>
         </div>
       </section>
 
