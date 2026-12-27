@@ -161,3 +161,36 @@ Karena catatan tersebut, berkas template **tidak disalin** ke project ini. Yang 
 ### 7.4 Hasil
 
 Dua seksi baru dibangun ulang dengan design system project (palet forest/gold/cream/rice, tipografi Manrope/Inter, komponen Tailwind). Tidak ada berkas, foto, atau CSS dari template yang masuk ke repositori.
+
+---
+
+## 8. Adaptasi TemplateMonster #51691
+
+### 8.1 Identitas dan lisensi
+
+| Aspek | Temuan |
+|---|---|
+| Item | Free HTML5 Theme for Consulting Firm Website Template, ID 51691 |
+| Harga | $0 (gratis) |
+| Catatan lisensi | Produk gratis disediakan **hanya untuk tujuan edukasi**, tanpa dukungan vendor |
+
+Sama seperti item 55108, berkas template tidak disalin. Yang diambil adalah pola tata letak dan ritme visual.
+
+### 8.2 Pola yang diadaptasi
+
+1. **Pita metrik** — mengikuti pola "Our Achievements", tetapi seluruh angka adalah hitungan isi blueprint (8 dokumen, 3 hipotesis sektor, 90 hari aksi, 12 halaman), bukan kinerja perusahaan.
+2. **Kartu "What We Offer"** — tiga kartu bernomor yang mengarah ke simulator modal, arsitektur enterprise, dan kerangka tata kelola.
+3. **Strip prinsip kemitraan** — menggantikan deretan logo klien dengan empat prinsip kerja, karena logo klien palsu tidak dapat digunakan.
+4. **Hero dengan empat penanda** — strip bawah hero diperluas menjadi empat item ringkas.
+
+### 8.3 Pola yang ditolak
+
+- Statistik "12 International Awards", "99% Satisfied Clients", "15 Years of Experience", "54 Qualified Employees" — angka karangan.
+- Logo klien (John Brad, The Old Brand, Havana Cabana, Brownie, Hillplan) — merek fiktif.
+- Progress bar "Consulting 90 / Analysis 65 / Research 100 / Strategy 75" — menunjukkan persentase yang tidak dapat diverifikasi.
+- Testimoni dan foto orang — identitas karangan.
+- Slider dan efek JavaScript berat dari template — tidak sesuai stack dan tidak diperlukan.
+
+### 8.4 Penyesuaian tipografi
+
+Bobot display dinaikkan (560), section title (540), dan card title (600) agar hierarki lebih tegas dan terasa seperti situs korporat, bukan dokumen editorial.

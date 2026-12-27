@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CircleDot, Gauge, Layers3, Scale, ShieldCheck, Sprout, Users, WalletCards } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleDot, Eye, Gauge, Handshake, Layers3, Scale, ShieldCheck, Sprout, Users, WalletCards } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { CtaSection } from "@/components/cta-section";
 import { insights, strategicPillars, values } from "@/data/site";
@@ -46,10 +46,11 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <div className="mt-14 grid grid-cols-1 border-t border-rice/20 pt-6 sm:grid-cols-3 md:mt-20">
+          <div className="mt-14 grid grid-cols-1 border-t border-rice/20 pt-6 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
             {[
               { icon: CircleDot, label: "Portofolio terkurasi", note: "Modal dengan disiplin" },
               { icon: ShieldCheck, label: "Tata kelola terpadu", note: "Kepercayaan sebagai fondasi" },
+              { icon: WalletCards, label: "Perencanaan ketat", note: "Kas dan skenario tekanan" },
               { icon: Sprout, label: "Dampak terukur", note: "Nilai untuk jangka panjang" },
             ].map((item) => (
               <div key={item.label} className="flex items-start gap-3 border-rice/15 py-4 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-0">
@@ -92,6 +93,30 @@ export default function HomePage() {
             <Link href="/profil#prinsip" className="link-arrow mt-10 text-forest">
               Pahami model kepemilikan <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-forest-deep py-16 text-rice md:py-20">
+        <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "linear-gradient(#f5f1e8 1px, transparent 1px), linear-gradient(90deg, #f5f1e8 1px, transparent 1px)", backgroundSize: "64px 64px" }} />
+        <div className="container-wide relative">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <p className="eyebrow text-gold">Ringkasan Blueprint</p>
+            <p className="max-w-md text-[0.68rem] leading-6 text-rice/55">Angka berikut menghitung isi dokumen dan cakupan situs—bukan kinerja perusahaan, jumlah aset, atau capaian operasional.</p>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-rice/15 pt-10 lg:grid-cols-4">
+            {[
+              { value: "08", label: "Dokumen blueprint", note: "Strategi hingga implementasi" },
+              { value: "03", label: "Hipotesis sektor", note: "Pangan, infrastruktur, digital" },
+              { value: "90", label: "Hari paket aksi", note: "Lima workstream awal" },
+              { value: "12", label: "Halaman website", note: "Termasuk pustaka dokumen" },
+            ].map((metric) => (
+              <div key={metric.label} className="lg:border-l lg:border-rice/15 lg:pl-6 lg:first:border-0 lg:first:pl-0">
+                <p className="font-display text-5xl font-medium tracking-[-0.05em] text-gold md:text-6xl">{metric.value}</p>
+                <p className="mt-3 text-sm font-semibold text-rice">{metric.label}</p>
+                <p className="mt-1 text-[0.68rem] leading-5 text-rice/55">{metric.note}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -158,6 +183,30 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cream py-24 md:py-32">
+        <div className="container-wide">
+          <SectionHeading
+            eyebrow="Apa yang Kami Siapkan"
+            title="Tiga pintu masuk untuk bekerja sama."
+            description="Setiap pintu masuk memiliki dokumen, alat, dan kriteria keputusan yang dapat ditinjau bersama sebelum komitmen dibuat."
+          />
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {[
+              { number: "01", title: "Perencanaan modal", text: "Simulasi ketahanan kas, skenario tekanan, dan model 13 minggu untuk rapat dewan.", href: "/perencanaan-modal", cta: "Buka simulator" },
+              { number: "02", title: "Enterprise system", text: "Peta arsitektur, delapan kemampuan aplikasi, dan roadmap implementasi bertahap.", href: "/enterprise", cta: "Lihat arsitektur" },
+              { number: "03", title: "Tata kelola", text: "Matriks wewenang, investment memo, dan tiga lapis pertahanan pengawasan.", href: "/tata-kelola", cta: "Baca kerangka" },
+            ].map((item) => (
+              <Link key={item.number} href={item.href} className="group flex flex-col rounded-2xl border border-ink/10 bg-rice p-8 transition-all duration-300 hover:-translate-y-1 hover:border-moss/40 hover:shadow-card">
+                <span className="font-display text-sm font-semibold text-gold-deep">{item.number}</span>
+                <h3 className="card-title mt-16 text-forest">{item.title}</h3>
+                <p className="mt-4 flex-1 text-sm leading-7 text-ink/65">{item.text}</p>
+                <span className="link-arrow mt-8 text-forest">{item.cta} <ArrowUpRight className="h-4 w-4" /></span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -278,6 +327,31 @@ export default function HomePage() {
               ))}
             </div>
             <Link href="/tata-kelola" className="link-arrow mt-8 text-forest">Baca kerangka tata kelola <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-ink/10 bg-cream py-14 md:py-16">
+        <div className="container-wide">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <p className="eyebrow text-moss">Prinsip Kemitraan</p>
+            <p className="text-xs leading-6 text-ink/65">Cara Grup bekerja dengan pemegang saham, mitra strategis, dan pemasok.</p>
+          </div>
+          <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: Scale, label: "Tata kelola", text: "Aturan main yang jelas sejak awal." },
+              { icon: Eye, label: "Transparansi", text: "Laporan yang dapat diperiksa." },
+              { icon: Handshake, label: "Jangka panjang", text: "Nilai dibangun, bukan diperas." },
+              { icon: Sprout, label: "Dampak terukur", text: "Manfaat ekonomi dan sosial." },
+            ].map((item) => (
+              <div key={item.label} className="flex items-start gap-3 border-t border-ink/10 pt-5">
+                <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" strokeWidth={1.5} />
+                <div>
+                  <p className="text-sm font-semibold text-forest">{item.label}</p>
+                  <p className="mt-1 text-xs leading-5 text-ink/65">{item.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
