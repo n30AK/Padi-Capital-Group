@@ -29,5 +29,5 @@ yarn-error.log*
 .cache/
 .playwright-cli/
 
-# generated static downloads (see scripts/sync_public_downloads.py)
+# static exports and internal deliverables (kept outside the public website)
 public/downloads/

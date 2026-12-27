@@ -10,10 +10,8 @@ const navigation = [
   { label: "Profil", href: "/profil" },
   { label: "Portofolio", href: "/portofolio" },
   { label: "Tata Kelola", href: "/tata-kelola" },
-  { label: "Enterprise", href: "/enterprise" },
   { label: "Keberlanjutan", href: "/keberlanjutan" },
-  { label: "Implementasi", href: "/implementasi" },
-  { label: "Wawasan", href: "/wawasan" },
+  { label: "Karier", href: "/karir" },
 ];
 
 export function SiteHeader() {

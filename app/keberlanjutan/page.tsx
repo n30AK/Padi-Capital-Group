@@ -19,7 +19,7 @@ const commitments = [
   "Memisahkan target aspiratif dari komitmen terukur yang memiliki dasar hukum dan kemampuan.",
   "Melibatkan pemangku kepentingan dalam memahami dampak serta ekspektasi.",
   "Menyusun indikator dengan definisi, cakupan, dan metode pengukuran yang konsisten.",
-  "Meningkatkan kualitas data dan proses asesmen sebelum memperluas pengungkapan.",
+  "Meningkatkan kualitas informasi dan penilaian sebelum memperluas pengungkapan.",
 ];
 
 export default function SustainabilityPage() {
@@ -44,7 +44,7 @@ export default function SustainabilityPage() {
 
       <section className="bg-forest-deep py-24 text-rice md:py-32">
         <div className="container-wide">
-          <SectionHeading light eyebrow="Kerangka E>S>G" title="Tiga dimensi. Satu pertanggungjawaban bisnis." description="Masing-masing unit usaha memiliki profil material yang berbeda. Grup menyediakan kerangka, sementara pengukuran dan target disesuaikan dengan sektor." />
+          <SectionHeading light eyebrow="Kerangka Keberlanjutan" title="Tiga dimensi. Satu pertanggungjawaban bisnis." description="Masing-masing unit usaha memiliki profil material yang berbeda. Grup menyediakan kerangka, sementara pengukuran dan target disesuaikan dengan sektor." />
           <div className="mt-16 grid gap-5 lg:grid-cols-3">
             {pillars.map((pillar) => (
               <article key={pillar.title} className="rounded-2xl border border-rice/15 bg-rice/[0.035] p-8">

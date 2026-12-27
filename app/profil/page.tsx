@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Profil Grup", description: "Maksud, 
 
 const roadmap = [
   { phase: "Fase 01", period: "0–6 bulan", title: "Rumuskan & Resmikan", description: "Tetapkan visi, model kepemilikan, struktur legal, anggaran dasar, tata kelola, dan tim inti." },
-  { phase: "Fase 02", period: "6–18 bulan", title: "Bangun & Konsolidasikan", description: "Prioritaskan akuisisi atau pembentukan unit pertama, harmonisasi pelaporan, serta implementasi sistem minimum." },
+  { phase: "Fase 02", period: "6–18 bulan", title: "Bangun & Konsolidasikan", description: "Prioritaskan akuisisi atau pembentukan unit pertama, penyelarasan pelaporan, serta cara kerja bersama." },
   { phase: "Fase 03", period: "18–36 bulan", title: "Perkuat & Skalakan", description: "Tingkatkan kinerja portofolio, bangun sinergi yang terukur, dan uji ekspansi melalui perdagangan atau kemitraan." },
   { phase: "Fase 04", period: "3–5 tahun", title: "Internasionalkan Kemampuan", description: "Pertimbangkan kehadiran lintas negara berdasarkan kesiapan modal, SDM, kepatuhan, dan daya tahan bisnis." },
 ];
@@ -43,10 +43,10 @@ export default function ProfilePage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {[
-              { icon: Network, title: "Satu Grup", text: "Tujuan, standar, dan data yang selaras." },
+              { icon: Network, title: "Satu Grup", text: "Tujuan, standar, dan cara kerja yang selaras." },
               { icon: Scale, title: "Banyak Kekuatan", text: "Identitas dan kewenangan unit usaha tetap jelas." },
               { icon: Target, title: "Nilai Jangka Panjang", text: "Keputusan melintasi siklus dan tren sesaat." },
-              { icon: Building2, title: "Standar Global", text: "Proses lokal yang dapat dipertanggungjawabkan secara internasional." },
+              { icon: Building2, title: "Standar Global", text: "Standar kerja yang dapat dipertanggungjawabkan secara internasional." },
             ].map((item) => (
               <div key={item.title} className="rounded-2xl bg-rice p-7">
                 <item.icon className="h-7 w-7 text-moss" strokeWidth={1.3} />
@@ -122,8 +122,8 @@ export default function ProfilePage() {
 
       <section className="bg-rice py-20">
         <div className="container-wide flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="max-w-2xl"><p className="eyebrow text-moss">Dokumen Pendukung</p><h2 className="mt-4 text-3xl font-medium tracking-[-0.04em] text-forest">Ingin melihat asumsi dan detail perencanaan?</h2></div>
-          <Link href="/wawasan" className="btn btn-primary">Buka Pustaka Blueprint <ArrowRight className="h-4 w-4" /></Link>
+          <div className="max-w-2xl"><p className="eyebrow text-moss">Langkah Berikutnya</p><h2 className="mt-4 text-3xl font-medium tracking-[-0.04em] text-forest">Punya gagasan atau ingin berdiskusi lebih lanjut?</h2></div>
+          <Link href="/kontak" className="btn btn-primary">Sampaikan Melalui Kontak <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 

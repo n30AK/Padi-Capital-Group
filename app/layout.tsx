@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     template: "%s | Padi Capital Group",
   },
   description:
-    "Blueprint perusahaan induk Padi Capital Group: strategi portofolio, tata kelola, keberlanjutan, dan enterprise system untuk langkah nasional menuju skala internasional.",
-  keywords: ["Padi Capital Group", "holding company", "investment", "tata kelola", "enterprise system", "Indonesia"],
+    "Profil perusahaan induk Padi Capital Group: strategi portofolio, tata kelola, dan keberlanjutan untuk langkah nasional menuju skala internasional.",
+  keywords: ["Padi Capital Group", "holding company", "investasi", "tata kelola", "portofolio", "Indonesia"],
   icons: { icon: withBasePath("/icon.svg") },
   openGraph: {
     title: "Padi Capital Group",

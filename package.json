@@ -4,10 +4,7 @@
   "private": true,
   "description": "Company blueprint and corporate website for Padi Capital Group",
   "scripts": {
-    "sync:downloads": "python3 scripts/sync_public_downloads.py",
-    "predev": "npm run sync:downloads",
     "dev": "next dev -H 0.0.0.0",
-    "prebuild": "npm run sync:downloads",
     "build": "next build",
     "build:static": "STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/Padi-Capital-Group next build",
     "preview:static": "python3 scripts/serve_static.py",
@@ -19,9 +16,7 @@
     "lucide-react": "^0.468.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-markdown": "^9.1.0",
-    "remark-gfm": "^4.0.1"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",

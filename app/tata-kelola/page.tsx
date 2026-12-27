@@ -14,12 +14,12 @@ const lines = [
 ];
 
 const policies = [
-  { title: "Pedoman Tata Kelola Grup", code: "Polis GCG-01", description: "Pembagian peran, batas wewenang, matriks persetujuan, dan mekanisme eskalasi." },
-  { title: "Kebijakan Manajemen Risiko", code: "Polis GCG-02", description: "Selera risiko, apetite investasi, profil risiko, kontrol, dan pelaporan insiden." },
-  { title: "Kode Etik & Anti Penyuapan", code: "Polis GCG-03", description: "Sikap terhadap suap, gratifikasi, hadiah, sumbangan, konflik kepentingan, dan perizinan." },
-  { title: "Kebijakan Transaksi Afiliasi", code: "Polis GCG-04", description: "Pengungkapan, penilaian kewajaran, persetujuan pihak bebas konflik, dan dokumentasi." },
-  { title: "Kebijakan Whistleblowing", code: "Polis GCG-05", description: "Kanal pelaporan, kerahasiaan, perlindungan pelapor, investigasi, dan anti pembalasan." },
-  { title: "Kebijakan Informasi & Data", code: "Polis GCG-06", description: "Klasifikasi informasi, akses, retensi, privasi, komunikasi, dan pengungkapan material." },
+  { title: "Pedoman Tata Kelola Grup", description: "Pembagian peran, batas wewenang, matriks persetujuan, dan mekanisme eskalasi." },
+  { title: "Kebijakan Manajemen Risiko", description: "Selera risiko, apetite investasi, profil risiko, kontrol, dan pelaporan insiden." },
+  { title: "Kode Etik & Anti Penyuapan", description: "Sikap terhadap suap, gratifikasi, hadiah, sumbangan, konflik kepentingan, dan perizinan." },
+  { title: "Kebijakan Transaksi Afiliasi", description: "Pengungkapan, penilaian kewajaran, persetujuan pihak bebas konflik, dan dokumentasi." },
+  { title: "Kebijakan Pelaporan Pelanggaran", description: "Kanal pelaporan, kerahasiaan, perlindungan pelapor, investigasi, dan anti pembalasan." },
+  { title: "Kebijakan Informasi & Data", description: "Klasifikasi informasi, akses, retensi, privasi, komunikasi, dan pengungkapan material." },
 ];
 
 export default function GovernancePage() {
@@ -40,7 +40,7 @@ export default function GovernancePage() {
       <section className="bg-cream py-24 md:py-32">
         <div className="container-wide grid gap-14 lg:grid-cols-[.75fr_1.25fr]">
           <div>
-            <p className="eyebrow text-moss">Arsitektur Organ</p>
+            <p className="eyebrow text-moss">Struktur Organ</p>
             <h2 className="section-title mt-5 text-forest">Setiap peran punya batas. Setiap keputusan punya jejak.</h2>
             <p className="mt-7 text-base leading-8 text-ink/65">Mekanisme final mengikuti anggaran dasar, peraturan perusahaan, dan ketentuan hukum yang berlaku. Prinsip di bawah ini menjadi acuan penyusunannya.</p>
             <div className="mt-8 flex items-center gap-4 rounded-xl bg-rice p-5"><Landmark className="h-7 w-7 text-moss" strokeWidth={1.4} /><p className="text-xs leading-6 text-ink/65">RUPS: Rapat Umum Pemegang Saham</p></div>
@@ -58,7 +58,7 @@ export default function GovernancePage() {
 
       <section className="bg-forest-deep py-24 text-rice md:py-32">
         <div className="container-wide">
-          <SectionHeading light eyebrow="Three Lines Model" title="Pertahanan yang bekerja bersama." description="Model tiga lapis bukan tiga sekat. Komunikasi yang sehat membuat kontrol lebih cepat bekerja." />
+          <SectionHeading light eyebrow="Tiga Lapisan Pengawasan" title="Pertahanan yang bekerja bersama." description="Tiga lapis bukan tiga sekat. Komunikasi yang sehat membuat pengawasan lebih cepat bekerja." />
           <div className="mt-16 grid gap-5 md:grid-cols-3">
             {lines.map((line) => (
               <div key={line.number} className="relative rounded-2xl border border-rice/15 bg-rice/[0.035] p-8">
@@ -77,12 +77,12 @@ export default function GovernancePage() {
         <div className="container-wide grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
           <div>
             <p className="eyebrow text-moss">Kebijakan Fondasi</p>
-            <h2 className="section-title mt-5 text-forest">Dokumen hidup, bukan pajangan.</h2>
+            <h2 className="section-title mt-5 text-forest">Kebijakan yang hidup, bukan pajangan.</h2>
             <p className="mt-7 text-base leading-8 text-ink/65">Setiap kebijakan memiliki pemilik, versi, tanggal berlaku, kewajiban sosialisasi, indikator pelanggaran, dan jadwal peninjauan berkala.</p>
-            <div className="mt-8 flex gap-4"><FileCheck2 className="mt-1 h-6 w-6 shrink-0 text-moss" /><p className="text-sm leading-7 text-ink/65">Status seluruh dokumen pada situs ini: <strong className="text-forest">belum ditetapkan</strong>. Daftar di samping adalah cakupan minimum untuk penyusunan.</p></div>
+            <div className="mt-8 flex gap-4"><FileCheck2 className="mt-1 h-6 w-6 shrink-0 text-moss" /><p className="text-sm leading-7 text-ink/65">Daftar di samping adalah cakupan minimum yang perlu disiapkan. Status seluruh kebijakan: <strong className="text-forest">belum ditetapkan</strong>.</p></div>
           </div>
           <div className="divide-y divide-ink/10 border-y border-ink/10">
-            {policies.map((policy) => <div key={policy.code} className="grid gap-2 py-6 sm:grid-cols-[150px_1fr]"><span className="text-[0.62rem] font-bold uppercase tracking-[0.13em] text-moss">{policy.code}</span><div><h3 className="font-semibold text-forest">{policy.title}</h3><p className="mt-1 text-sm leading-6 text-ink/65">{policy.description}</p></div></div>)}
+            {policies.map((policy) => <div key={policy.title} className="py-6"><div><h3 className="font-semibold text-forest">{policy.title}</h3><p className="mt-1 text-sm leading-6 text-ink/65">{policy.description}</p></div></div>)}
           </div>
         </div>
       </section>

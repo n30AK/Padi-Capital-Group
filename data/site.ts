@@ -84,100 +84,6 @@ export const values = [
   },
 ];
 
-export const enterpriseLayers = [
-  {
-    id: "experience",
-    number: "01",
-    title: "Pengalaman",
-    subtitle: "Board, manajemen, karyawan, mitra",
-    description: "Antarmaka tunggal untuk keputusan, aliran kerja, kolaborasi, dan layanan eksternal.",
-    modules: ["Executive cockpit", "Employee portal", "Partner portal", "Notifikasi terpadu"],
-  },
-  {
-    id: "business",
-    number: "02",
-    title: "Aplikasi Inti",
-    subtitle: "Satu bahasa proses Grup",
-    description: "Sistem pencatatan dan proses bisnis terstandarkan dengan kontrol yang sesuai karakter setiap usaha.",
-    modules: ["ERP & treasury", "HRIS & talent", "CRM & procurement", "Legal & compliance"],
-  },
-  {
-    id: "data",
-    number: "03",
-    title: "Data & Keputusan",
-    subtitle: "Satu versi kebenaran yang dapat ditelusuri",
-    description: "Data dikumpulkan, distandarkan, diawasi kualitasnya, lalu disajikan sesuai hak akses.",
-    modules: ["Enterprise data platform", "Business intelligence", "Perencanaan skenario", "Master data"],
-  },
-  {
-    id: "foundation",
-    number: "04",
-    title: "Fondasi",
-    subtitle: "Aman, resilient, dan siap tumbuh",
-    description: "Identitas, integrasi, keamanan, infrastruktur, dan audit menjadi fondasi seluruh layanan digital.",
-    modules: ["IAM & zero trust", "API & event integration", "Cloud & observability", "Security & audit"],
-  },
-] as const;
-
-export const enterpriseModules = [
-  {
-    code: "ERP",
-    title: "Enterprise Resource Planning",
-    owner: "Keuangan & Operasional",
-    purpose: "Membakukan pencatatan keuangan, pembelian, persediaan, aset, dan pelaporan pada setiap entitas.",
-    outcome: "Laporan konsolidasi lebih cepat dan proses dapat diaudit.",
-  },
-  {
-    code: "EPM",
-    title: "Enterprise Performance Management",
-    owner: "Keuangan Korporat",
-    purpose: "Menghubungkan anggaran, ramalan, skenario, dan evaluasi kinerja dengan rencana strategis.",
-    outcome: "Selisih terhadap rencana terlihat lebih awal dan tindakannya jelas.",
-  },
-  {
-    code: "TRM",
-    title: "Treasury & Risk Management",
-    owner: "Keuangan & Manajemen Risiko",
-    purpose: "Memantau likuiditas, kas, pembiayaan, devisa, bank, serta risiko keuangan utama.",
-    outcome: "Visibilitas kas Grup dan batas risiko yang lebih terkendali.",
-  },
-  {
-    code: "GRC",
-    title: "Governance, Risk & Compliance",
-    owner: "Manajemen Risiko & Kepatuhan",
-    purpose: "Mengelola profil risiko, kontrol internal, temuan audit, insiden, kebijakan, dan tindakan korektif.",
-    outcome: "Risiko memiliki pemilik dan setiap tindakan dapat ditelusuri.",
-  },
-  {
-    code: "HCM",
-    title: "Human Capital Management",
-    owner: "Sumber Daya Manusia",
-    purpose: "Mendukung organisasi, rekrutmen, kinerja, kompetensi, pembelajaran, remunerasi, dan kesuksesan kepemimpinan.",
-    outcome: "Kapasitas kunci Grup dapat dipetakan dan dikembangkan secara terencana.",
-  },
-  {
-    code: "CRM",
-    title: "Stakeholder & Customer Management",
-    owner: "Unit Usaha & Korporasi",
-    purpose: "Mengelola hubungan pelanggan, mitra, penyalur, investor, dan pemangku kepentingan sesuai konteksnya.",
-    outcome: "Interaksi lebih konsisten dan kebocoran peluang atau risiko dapat dicegah.",
-  },
-  {
-    code: "DMS",
-    title: "Document & Contract Management",
-    owner: "Legal & Sekretaris Perusahaan",
-    purpose: "Mengelola dokumen korporat, kontrak, kewajiban, persetujuan, dan masa berlaku secara terkendali.",
-    outcome: "Dokumen sah, mudah ditemukan, dan memiliki jejak versi yang jelas.",
-  },
-  {
-    code: "IAM",
-    title: "Identity & Access Management",
-    owner: "Teknologi Informasi & Keamanan",
-    purpose: "Mengelola identitas, peran, autentikasi, akses sementara, serta pencabutan akses secara terpusat.",
-    outcome: "Akses mengikuti prinsip kebutuhan dan verifikasi berlapis.",
-  },
-];
-
 export const governanceBodies = [
   {
     level: "Pengawasan",
@@ -203,36 +109,6 @@ export const governanceBodies = [
     level: "Pengawasan operasional",
     title: "Anak Usaha & Manajemen",
     mandate: "Menjalankan bisnis, memenuhi target, melaksanakan kebijakan Grup, dan menyampaikan kinerja serta risiko secara tepat waktu.",
-  },
-];
-
-export const insights = [
-  {
-    slug: "dari-holding-menjadi-pemilik-aktif",
-    category: "Strategi Grup",
-    title: "Dari sekadar holding menjadi pemilik yang aktif",
-    excerpt: "Nilai induk tidak lahir dari jumlah perusahaan yang dimiliki, tetapi dari kualitas keputusan, kapabilitas bersama, dan disiplin modal.",
-    date: "26 Desember 2026",
-    readTime: "6 menit",
-    takeaways: ["Pisahkan peran pemilik dan pengelola", "Bangun alokasi modal berbasis tahap", "Ukur sinergi secara konservatif"],
-  },
-  {
-    slug: "satu-data-banyak-keputusan",
-    category: "Enterprise System",
-    title: "Satu data, banyak keputusan",
-    excerpt: "Arsitektur data yang baik dimulai dari definisi bisnis dan hak akses—bukan dari membeli dasbor terlebih dahulu.",
-    date: "26 Desember 2026",
-    readTime: "8 menit",
-    takeaways: ["Tetapkan pemilik data", "Bakukan definisi dan kualitas", "Sajikan metrik sesuai peran"],
-  },
-  {
-    slug: "ekspansi-internasional-bertahap",
-    category: "Pertumbuhan",
-    title: "Ekspansi internasional yang bertahap",
-    excerpt: "Kesiapan global diuji melalui kualitas tata kelola, kemampuan lintas entitas, dan ketahanan model bisnis—bukan sekadar alamat kantor baru.",
-    date: "26 Desember 2026",
-    readTime: "5 menit",
-    takeaways: ["Bangun pondasi domestik", "Uji melalui mitra dan perdagangan", "Baru tetapkan kehadiran fisik"],
   },
 ];
 
