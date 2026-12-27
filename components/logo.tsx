@@ -89,7 +89,7 @@ export function Logo({
   priority?: boolean;
 }) {
   const variant: LogoVariant = compact ? "emblem" : "lockup";
-  const sizes = compact ? "44px" : "(max-width: 1024px) 132px, 152px";
+  const sizes = compact ? "44px" : "(max-width: 1024px) 152px, 168px";
 
   return (
     <Link
@@ -105,7 +105,7 @@ export function Logo({
         className={
           compact
             ? "h-10 w-10 shrink-0 transition-opacity group-hover:opacity-80"
-            : "h-8 w-auto transition-opacity group-hover:opacity-80 lg:h-9"
+            : "h-9 w-auto transition-opacity group-hover:opacity-80 lg:h-10"
         }
       />
     </Link>
