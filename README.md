@@ -64,6 +64,22 @@ python scripts/check_site_links.py  # audit tautan + aset setelah server berjala
 
 Tidak ada variabel rahasia yang diperlukan untuk menjalankan website konsep ini. Formulir kontak memakai kunci *publishable* Supabase yang memang dirancang untuk sisi klien.
 
+### Logo
+
+Berkas logo asli ada di `source-images/logo/padi-logo-original.webp` dan **tidak ikut ter-deploy**. Berkas itu berlatar cream tanpa kanal alpha, sehingga `scripts/build_logo.mjs` memprosesnya menjadi aset siap pakai:
+
+1. Menyusun matte alpha dari jarak warna terhadap latar. Karena latar cream sangat seragam (deviasi tepi ≤ 12), cara ini menghapus latar luar **dan** ruang tertutup di dalam huruf (counter A, D, O) tanpa memakan tepi huruf.
+2. Mengembalikan warna murni pada piksel anti-alias (unmix) supaya tepi logo tidak meninggalkan halo cream di latar gelap.
+3. Memisahkan emblem dan wordmark, lalu menyusun **lockup horizontal** (emblem + wordmark) untuk header dan footer.
+4. Membuat varian **light** untuk latar gelap: tinta gelap dipetakan ke warna rice, aksen coral dan gold dipertahankan.
+5. Mengekspor WebP beberapa lebar plus favicon PNG (16/32/48/180/192).
+
+```bash
+npm run build:logo        # juga berjalan otomatis sebelum dev/build
+```
+
+Hasilnya masuk ke `public/logo/` dan `public/icon-*.png` (keduanya di-gitignore karena dihasilkan ulang saat build). `components/logo.tsx` menyusun `srcSet` dari `lib/logo-manifest.json`, dengan prop `light` untuk memilih varian latar gelap dan `compact` untuk emblem saja.
+
 ### Gambar
 
 Berkas asli disimpan di `source-images/` dan **tidak ikut ter-deploy**. Saat build, `scripts/optimize_images.mjs` menghasilkan varian responsif WebP + AVIF ke `public/images/optimized/`, lalu `components/responsive-image.tsx` menyusun `srcSet` agar peramban hanya mengunduh lebar yang dibutuhkan.
@@ -72,7 +88,7 @@ Berkas asli disimpan di `source-images/` dan **tidak ikut ter-deploy**. Saat bui
 npm run optimize:images   # juga berjalan otomatis sebelum dev/build
 ```
 
-Berkas Open Graph 1200x630 dibuat terpisah:
+Berkas Open Graph 1200x630 dibuat terpisah dan ikut menanamkan logo versi light:
 
 ```bash
 node scripts/generate_og_image.mjs
@@ -125,10 +141,11 @@ data/                   # konten situs terstruktur
 lib/                    # helper basePath dan gambar
 docs/                   # dokumen perencanaan internal
 deliverables/           # paket ZIP, model Excel, dan template CSV
-source-images/          # foto asli (tidak ikut ter-deploy)
+source-images/          # foto asli + logo asli (tidak ikut ter-deploy)
 public/images/          # varian teroptimasi + gambar Open Graph
+public/logo/            # varian logo hasil build (tidak di-commit)
 supabase/               # migrasi database dan edge function notifikasi
-scripts/                # optimasi gambar, audit tautan, audit aksesibilitas
+scripts/                # logo, optimasi gambar, OG image, audit tautan, audit aksesibilitas
 ```
 
 ## Catatan Penting Publikasi

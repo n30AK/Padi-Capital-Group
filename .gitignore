@@ -34,3 +34,8 @@ public/downloads/
 
 # generated responsive image variants (see scripts/optimize_images.mjs)
 public/images/optimized/
+
+# generated logo assets (see scripts/build_logo.mjs)
+public/logo/
+public/icon-*.png
+public/icon.png

@@ -6,7 +6,7 @@
  * latar, gradasi hijau tua, lalu tipografi merek.
  */
 
-import { mkdir } from "node:fs/promises";
+import { access, mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -15,6 +15,10 @@ import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = path.join(ROOT, "public", "images", "og-padi-capital-group.jpg");
+const LOGO = path.join(ROOT, "public", "logo", "lockup-light-720.webp");
+const LOGO_HEIGHT = 62;
+const LOGO_LEFT = 80;
+const LOGO_TOP = 62;
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -56,6 +60,18 @@ const overlay = `
 </svg>
 `;
 
+/** Logo hanya ditambahkan bila varian light sudah dihasilkan build:logo. */
+async function logoLayer() {
+  try {
+    await access(LOGO);
+  } catch {
+    console.warn("Peringatan: public/logo belum dibuat, OG image tanpa logo.");
+    return null;
+  }
+
+  return sharp(LOGO).resize({ height: LOGO_HEIGHT }).png().toBuffer();
+}
+
 async function main() {
   await mkdir(path.dirname(OUTPUT), { recursive: true });
 
@@ -66,15 +82,21 @@ async function main() {
     .modulate({ saturation: 0.85, brightness: 0.92 })
     .toBuffer();
 
-  await sharp(background)
+  const base = await sharp(background)
     .composite([{ input: Buffer.from(overlay), blend: "over" }])
+    .png()
+    .toBuffer();
+
+  const logo = await logoLayer();
+  const layers = logo ? [{ input: logo, left: LOGO_LEFT, top: LOGO_TOP }] : [];
+
+  await sharp(base)
+    .composite(layers)
     .jpeg({ quality: 88, mozjpeg: true, progressive: true })
     .toFile(OUTPUT);
 
   const meta = await sharp(OUTPUT).metadata();
-  const { size } = await import("node:fs/promises").then((m) =>
-    m.stat(OUTPUT).then((s) => ({ size: s.size })),
-  );
+  const { size } = await stat(OUTPUT);
 
   console.log(
     `OG image: ${path.relative(ROOT, OUTPUT)} — ${meta.width}x${meta.height}, ${(size / 1024).toFixed(0)} KB`,

@@ -57,7 +57,7 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-wide flex h-[82px] items-center justify-between gap-5 lg:h-[90px]">
-        <Logo light={transparent} />
+        <Logo light={transparent} priority />
         <nav aria-label="Navigasi utama" className="hidden items-center gap-6 xl:flex 2xl:gap-8">
           {navigation.map((item) => (
             <Link

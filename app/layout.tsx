@@ -34,7 +34,15 @@ export const metadata: Metadata = {
   creator: siteName,
   publisher: siteName,
   alternates: { canonical: "/" },
-  icons: { icon: withBasePath("/icon.svg"), shortcut: withBasePath("/icon.svg") },
+  icons: {
+    icon: [
+      { url: withBasePath("/icon-16.png"), sizes: "16x16", type: "image/png" },
+      { url: withBasePath("/icon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: withBasePath("/icon-48.png"), sizes: "48x48", type: "image/png" },
+    ],
+    shortcut: withBasePath("/icon-32.png"),
+    apple: [{ url: withBasePath("/icon-180.png"), sizes: "180x180", type: "image/png" }],
+  },
   robots: {
     index: true,
     follow: true,

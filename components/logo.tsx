@@ -1,30 +1,113 @@
 import Link from "next/link";
+import manifest from "@/lib/logo-manifest.json";
+import { withBasePath } from "@/lib/paths";
 
-export function PadiMark({ className = "h-9 w-9" }: { className?: string }) {
+type LogoEntry = {
+  width: number;
+  height: number;
+  widths: number[];
+};
+
+const entries = manifest as Record<string, LogoEntry>;
+
+/** Varian logo yang tersedia (lihat scripts/build_logo.mjs). */
+export type LogoVariant = "lockup" | "emblem";
+
+function srcSetFor(name: string, entry: LogoEntry, light: boolean) {
+  const suffix = light ? "-light" : "";
+  return entry.widths
+    .map((width) => `${withBasePath(`/logo/${name}${suffix}-${width}.webp`)} ${width}w`)
+    .join(", ");
+}
+
+function fallbackSrc(name: string, entry: LogoEntry, light: boolean) {
+  const largest = entry.widths[entry.widths.length - 1];
+  return withBasePath(`/logo/${name}${light ? "-light" : ""}-${largest}.webp`);
+}
+
+export type PadiLogoProps = {
+  /** Logo untuk latar gelap (tinta dipetakan ke warna rice). */
+  light?: boolean;
+  variant?: LogoVariant;
+  /** Deskriptor `sizes` untuk pemilihan lebar varian oleh peramban. */
+  sizes?: string;
+  /** Logo di atas lipatan: muat segera dan prioritaskan. */
+  priority?: boolean;
+  className?: string;
+};
+
+/**
+ * Logo Padi Capital Group sebagai gambar.
+ *
+ * Berkas dihasilkan `scripts/build_logo.mjs` dari
+ * `source-images/logo/padi-logo-original.webp`. Karena GitHub Pages tidak
+ * memiliki image optimizer Next.js, pemilihan lebar dilakukan murni oleh
+ * peramban lewat `srcSet`.
+ */
+export function PadiLogo({
+  light = false,
+  variant = "lockup",
+  sizes = "160px",
+  priority = false,
+  className = "",
+}: PadiLogoProps) {
+  const entry = entries[variant] ?? entries.lockup;
+  const name = entries[variant] ? variant : "lockup";
+
+  if (!entry) return null;
+
   return (
-    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M12 33C13 18 22 10 38 9c-1 16-10 25-26 24Z" fill="currentColor" opacity=".95" />
-      <path d="M11 38c5-10 12-17 23-24M19 29l-1-8m7 1 7-1" stroke="var(--logo-stroke, currentColor)" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- aset statis hasil build, bukan next/image
+    <img
+      src={fallbackSrc(name, entry, light)}
+      srcSet={srcSetFor(name, entry, light)}
+      sizes={sizes}
+      width={entry.width}
+      height={entry.height}
+      alt="Padi Capital Group"
+      className={className}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={priority ? "high" : "auto"}
+    />
   );
 }
 
-export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
+/**
+ * Logo yang bisa diklik, mengarah ke beranda.
+ *
+ * `light` dipakai di atas latar gelap (header transparan, footer),
+ * `compact` menampilkan emblem saja tanpa wordmark.
+ */
+export function Logo({
+  light = false,
+  compact = false,
+  priority = false,
+}: {
+  light?: boolean;
+  compact?: boolean;
+  priority?: boolean;
+}) {
+  const variant: LogoVariant = compact ? "emblem" : "lockup";
+  const sizes = compact ? "44px" : "(max-width: 1024px) 132px, 152px";
+
   return (
     <Link
       href="/"
       aria-label="Padi Capital Group — kembali ke beranda"
-      className={`group inline-flex items-center gap-3 ${light ? "text-rice [--logo-stroke:#12372b]" : "text-forest [--logo-stroke:#f5f1e8]"}`}
+      className="group inline-flex items-center"
     >
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${light ? "bg-gold text-forest" : "bg-forest text-gold"}`}>
-        <PadiMark className="h-7 w-7" />
-      </span>
-      {!compact && (
-        <span className="leading-none">
-          <span className="block font-display text-[0.98rem] font-bold tracking-[0.14em]">PADI CAPITAL</span>
-          <span className={`mt-1 block text-[0.58rem] font-semibold tracking-[0.42em] ${light ? "text-rice/65" : "text-ink/65"}`}>GROUP</span>
-        </span>
-      )}
+      <PadiLogo
+        light={light}
+        variant={variant}
+        sizes={sizes}
+        priority={priority}
+        className={
+          compact
+            ? "h-10 w-10 shrink-0 transition-opacity group-hover:opacity-80"
+            : "h-8 w-auto transition-opacity group-hover:opacity-80 lg:h-9"
+        }
+      />
     </Link>
   );
 }

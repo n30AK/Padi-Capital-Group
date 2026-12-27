@@ -53,8 +53,9 @@ jobs:
         run: npm run lint
 
       - name: Build static export
-        # `prebuild:static` menjalankan scripts/optimize_images.mjs lebih dulu
-        # sehingga varian WebP/AVIF ikut ter-build.
+        # `prebuild:static` lebih dulu menjalankan scripts/build_logo.mjs,
+        # scripts/optimize_images.mjs, dan scripts/generate_og_image.mjs sehingga
+        # varian logo, WebP/AVIF, dan gambar Open Graph ikut ter-build.
         run: npm run build:static
 
       - name: Audit aksesibilitas statis
